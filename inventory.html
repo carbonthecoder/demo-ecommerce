@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Wholesale Catalog — DROP B2B</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2309090b'/><text x='16' y='22' font-family='sans-serif' font-size='18' font-weight='600' fill='%23ffffff' text-anchor='middle'>D</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS (DARK OBSIDIAN + HOLLIS LIGHT COMPATIBLE)
+       ========================================================================== */
+    :root {
+      --background: #f5f5f3;
+      --foreground: #09090b;
+      --card: #ffffff;
+      --card-foreground: #09090b;
+      --card-subtle: #f0f0ee;
+      --border: #e7e5e4;
+      --muted: #f4f4f5;
+      --muted-foreground: #71717a;
+      --accent-pill: #09090b;
+      --accent-pill-fg: #ffffff;
+      --ring: #09090b;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 26px;
+      --radius-full: 9999px;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+      --container-max: 1380px;
+      --gutter: 28px;
+    }
+
+    :root.dark {
+      --background: #09090b;
+      --foreground: #fafafa;
+      --card: #111114;
+      --card-foreground: #fafafa;
+      --card-subtle: #18181b;
+      --border: #27272a;
+      --muted: #1c1c20;
+      --muted-foreground: #a1a1aa;
+      --accent-pill: #ffffff;
+      --accent-pill-fg: #09090b;
+      --ring: #d4d4d8;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      overflow-wrap: break-word;
+      word-break: normal;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      text-wrap: balance;
+      overflow-wrap: break-word;
+      word-break: normal;
+    }
+
+    p, li, label, span {
+      text-wrap: pretty;
+      overflow-wrap: break-word;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      transition: background-color 240ms var(--ease-standard), color 240ms var(--ease-standard);
+      padding-bottom: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    /* ==========================================================================
+       CUSTOM CURSOR (npx shadcn@latest add custom-cursor.json)
+       ========================================================================== */
+    .fd-cursor-wrap {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      overflow: hidden;
+    }
+
+    .fd-cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 5px;
+      background: #ffffff;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: opacity 160ms ease, transform 160ms ease;
+      mix-blend-mode: difference;
+      will-change: transform;
+    }
+
+    .fd-cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 24px;
+      height: 24px;
+      border: 1.25px solid rgba(255, 255, 255, 0.45);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: width 200ms var(--ease-smooth), height 200ms var(--ease-smooth), background-color 200ms ease, border-color 200ms ease, opacity 160ms ease;
+      mix-blend-mode: difference;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+    }
+
+    .fd-cursor-label {
+      display: none !important;
+    }
+
+    .fd-cursor-ring.is-disc {
+      width: 36px;
+      height: 36px;
+      border-width: 1.5px;
+      border-color: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.14);
+      mix-blend-mode: difference;
+      box-shadow: none;
+    }
+
+    .fd-cursor-wrap.is-hovering .fd-cursor-dot {
+      opacity: 0.35;
+      transform: translate(-50%, -50%) scale(0.7);
+    }
+
+    @media (pointer: coarse) {
+      .fd-cursor-wrap { display: none !important; }
+    }
+
+    /* ==========================================================================
+       MINIMALIST CLEAN HEADER (FULL WIDTH · LITE BLUR ON SCROLL · NO ISLAND)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 500;
+      width: 100%;
+      background: var(--background);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 200ms ease, border-color 200ms ease, backdrop-filter 200ms ease;
+    }
+
+    .site-header.is-scrolled {
+      background: rgba(9, 9, 11, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    html:not(.dark) .site-header.is-scrolled {
+      background: rgba(245, 245, 243, 0.85);
+    }
+
+    .site-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+
+    .brand-link {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--foreground);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      color: var(--muted-foreground);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: color 150ms ease;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--foreground);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted-foreground);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+
+    .theme-btn:hover {
+      color: var(--foreground);
+      border-color: var(--foreground);
+    }
+
+    .header-manifest-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--foreground);
+      color: var(--background);
+      font-size: 13px;
+      font-weight: 600;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: var(--radius-full);
+      text-decoration: none;
+      transition: opacity 150ms ease;
+    }
+
+    .header-manifest-btn:hover { opacity: 0.88; }
+
+    .manifest-count-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--background);
+      color: var(--foreground);
+      padding: 1px 6px;
+      border-radius: var(--radius-full);
+    }
+
+    /* ==========================================================================
+       HOLLIS HERO SECTION: BREADCRUMB + DISPLAY TITLE + 3D SHOWCASE + FLOATING CARD
+       ========================================================================== */
+    .hollis-hero {
+      padding: 24px 0 36px;
+    }
+
+    .hollis-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 480px;
+      align-items: center;
+      gap: 36px;
+      position: relative;
+    }
+
+    .hollis-hero-left {
+      max-width: 620px;
+    }
+
+    .hollis-breadcrumb {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--muted-foreground);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .hollis-hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 5.5vw, 76px);
+      line-height: 1.02;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      margin-bottom: 14px;
+      color: var(--foreground);
+    }
+
+    .hollis-hero-desc {
+      font-size: 16px;
+      color: var(--muted-foreground);
+      line-height: 1.55;
+      font-weight: 450;
+    }
+
+    /* Hero Right: 3D Stage & Floating Featured SKU */
+    .hollis-hero-right {
+      position: relative;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hollis-stage-canvas {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hollis-stage-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+      filter: contrast(1.05);
+      transition: transform 600ms var(--ease-smooth);
+    }
+
+    .hollis-stage-canvas:hover .hollis-stage-img {
+      transform: scale(1.04);
+    }
+
+    /* Floating Featured SKU Card (Matches Hollis Top-Right Featured Item) */
+    .hollis-floating-card {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 10px 14px 10px 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
+      cursor: pointer;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: transform 220ms var(--ease-smooth), box-shadow 220ms var(--ease-smooth);
+      z-index: 10;
+    }
+
+    .hollis-floating-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.25);
+    }
+
+    .floating-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+      background: var(--card-subtle);
+    }
+
+    .floating-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .floating-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+
+    .floating-sub {
+      font-size: 11.5px;
+      color: var(--muted-foreground);
+    }
+
+    .floating-price {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+
+    .floating-arrow-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #ff5520;
+      color: #ffffff;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-left: 4px;
+      transition: transform 180ms ease;
+    }
+
+    .floating-arrow-btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* ==========================================================================
+       CATALOG MAIN TWO-COLUMN LAYOUT
+       ========================================================================== */
+    .catalog-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* ==========================================================================
+       LEFT SIDEBAR: THE HOLLIS "FILTERS" CARD
+       ========================================================================== */
+    .hollis-filters-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      position: sticky;
+      top: 96px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .filters-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .filters-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .filters-reset-btn {
+      background: none;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted-foreground);
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .filters-reset-btn:hover { color: var(--foreground); }
+
+    .filter-group {
+      margin-bottom: 24px;
+    }
+
+    .filter-group-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted-foreground);
+      text-transform: capitalize;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+    }
+
+    .filter-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .filter-pill {
+      background: var(--card-subtle);
+      border: 1px solid transparent;
+      color: var(--foreground);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 160ms var(--ease-standard);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--border);
+    }
+
+    .filter-pill.active {
+      background: var(--accent-pill);
+      color: var(--accent-pill-fg);
+      font-weight: 600;
+    }
+
+    .pill-count {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      opacity: 0.7;
+    }
+
+    /* Rate Tier Distribution Bars (Hollis recreation) */
+    .rate-dist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rate-dist-row {
+      display: grid;
+      grid-template-columns: 82px 1fr 22px;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 3px 0;
+      border-radius: 4px;
+      transition: opacity 160ms ease;
+    }
+
+    .rate-dist-row:hover {
+      opacity: 0.8;
+    }
+
+    .rate-dist-row.active .dist-label {
+      color: var(--foreground);
+      font-weight: 600;
+    }
+
+    .dist-label {
+      font-size: 12px;
+      color: var(--muted-foreground);
+      white-space: nowrap;
+    }
+
+    .dist-bar-track {
+      height: 6px;
+      background: var(--card-subtle);
+      border-radius: 3px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .dist-bar-fill {
+      height: 100%;
+      background: var(--muted-foreground);
+      border-radius: 3px;
+      transition: width 300ms var(--ease-smooth);
+    }
+
+    .rate-dist-row.active .dist-bar-fill {
+      background: #3b82f6;
+    }
+
+    .dist-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted-foreground);
+      text-align: right;
+    }
+
+    /* Availability Toggle Switch */
+    .availability-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--foreground);
+      font-weight: 500;
+    }
+
+    .hollis-switch {
+      position: relative;
+      display: inline-block;
+      width: 38px;
+      height: 22px;
+    }
+
+    .hollis-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--card-subtle);
+      border: 1px solid var(--border);
+      transition: .24s;
+      border-radius: 34px;
+    }
+
+    .switch-slider:before {
+      position: absolute;
+      content: "";
+      height: 14px;
+      width: 14px;
+      left: 3px;
+      bottom: 3px;
+      background-color: var(--muted-foreground);
+      transition: .24s;
+      border-radius: 50%;
+    }
+
+    input:checked + .switch-slider {
+      background-color: var(--accent-pill);
+      border-color: var(--accent-pill);
+    }
+
+    input:checked + .switch-slider:before {
+      transform: translateX(16px);
+      background-color: var(--accent-pill-fg);
+    }
+
+    /* ==========================================================================
+       RIGHT COLUMN: PRODUCTS HEADER + 4-COLUMN CARD GRID
+       ========================================================================== */
+    .catalog-grid-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .products-count-badge {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted-foreground);
+    }
+
+    .sort-dropdown-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+    }
+
+    .sort-label {
+      color: var(--muted-foreground);
+      font-size: 12px;
+    }
+
+    .hollis-sort-select {
+      background: transparent;
+      border: none;
+      color: var(--foreground);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* 4-COLUMN PRODUCTS GRID (Exact Hollis Match) */
+    .hollis-products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    /* HOLLIS CARD */
+    .hollis-product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 220ms var(--ease-smooth), box-shadow 220ms var(--ease-smooth), border-color 220ms ease;
+      position: relative;
+    }
+
+    .hollis-product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      border-color: rgba(125, 125, 125, 0.3);
+    }
+
+    .hollis-card-image-stage {
+      width: 100%;
+      height: 165px;
+      background: var(--card-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .hollis-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 380ms var(--ease-smooth);
+    }
+
+    .hollis-product-card:hover .hollis-card-img {
+      transform: scale(1.05);
+    }
+
+    .hollis-card-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hollis-card-info {
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+
+    .hollis-card-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--foreground);
+      margin-bottom: 4px;
+      line-height: 1.25;
+    }
+
+    .hollis-card-sub {
+      font-size: 12px;
+      color: var(--muted-foreground);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .hollis-card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hollis-price-stock {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hollis-price-val {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+
+    .hollis-unit {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted-foreground);
+    }
+
+    .hollis-stock-tag {
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #16a34a;
+      font-weight: 600;
+    }
+
+    .hollis-stock-tag.out-stock {
+      color: var(--muted-foreground);
+    }
+
+    .stock-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Circular Add Button (Hollis style) */
+    .hollis-add-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent-pill);
+      color: var(--accent-pill-fg);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 160ms var(--ease-smooth), background-color 160ms ease;
+    }
+
+    .hollis-add-btn:hover {
+      transform: scale(1.12);
+    }
+
+    .hollis-add-btn.is-added {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .hollis-add-btn.out-btn {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--muted-foreground);
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       TECHNICAL SPEC DRAWER / MODAL
+       ========================================================================== */
+    .spec-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .spec-modal-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      max-width: 540px;
+      width: 100%;
+      padding: 32px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      animation: modalFadeIn 220ms var(--ease-smooth);
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-size: 13.5px;
+    }
+
+    .specs-table tr {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .specs-table td {
+      padding: 10px 0;
+    }
+
+    .specs-table td:first-child {
+      color: var(--muted-foreground);
+      width: 44%;
+    }
+
+    .specs-table td:last-child {
+      font-weight: 600;
+      color: var(--foreground);
+      text-align: right;
+    }
+
+    .modal-stepper-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .modal-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      padding: 3px;
+    }
+
+    .modal-step-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--foreground);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-step-btn:hover { background: rgba(125, 125, 125, 0.15); }
+
+    .modal-step-qty {
+      padding: 0 14px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .btn-modal-add {
+      flex: 1;
+      height: 40px;
+      border-radius: var(--radius-full);
+      background: var(--accent-pill);
+      color: var(--accent-pill-fg);
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform var(--duration-fast) ease;
+    }
+
+    .btn-modal-add:hover { transform: scale(1.02); }
+
+    /* Toast Notification */
+    .hollis-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+      padding: 12px 18px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 240ms var(--ease-smooth);
+      z-index: 2000;
+    }
+
+    .hollis-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       GRAND ACCENT CARD FOOTER (UPPER PART SHARP, DOWN SIDE CURVED)
+       ========================================================================== */
+    .grand-footer-section {
+      padding-top: 60px;
+      padding-bottom: 44px !important;
+      margin-bottom: 0 !important;
+    }
+
+    .grand-footer-card {
+      position: relative;
+      background: #0d0d10;
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      border-top-left-radius: 0 !important;
+      border-top-right-radius: 0 !important;
+      border-bottom-left-radius: 32px !important;
+      border-bottom-right-radius: 32px !important;
+      padding: 64px 54px 38px;
+      overflow: visible;
+      margin-bottom: 0 !important;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .footer-top-row {
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+
+    .footer-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted-foreground);
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      margin-bottom: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      max-width: 100%;
+      text-wrap: balance;
+      line-height: 1.4;
+    }
+
+    .footer-heading-huge {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 5vw, 62px);
+      line-height: 1.05;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      margin-bottom: 14px;
+      color: #ffffff;
+      text-wrap: balance;
+    }
+
+    .footer-sub-lead {
+      font-size: 16px;
+      font-weight: 450;
+      color: var(--muted-foreground);
+      margin-bottom: 24px;
+      line-height: 1.5;
+      text-wrap: pretty;
+    }
+
+    .footer-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-footer-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: #09090b;
+      font-size: 14px;
+      font-weight: 600;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: var(--radius-full);
+      text-decoration: none;
+      transition: transform var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard);
+    }
+
+    .btn-footer-cta:hover {
+      background: #f4f4f5;
+      transform: scale(1.02);
+    }
+
+    .btn-footer-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 500;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: var(--radius-full);
+      text-decoration: none;
+      transition: border-color var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard);
+    }
+
+    .btn-footer-secondary:hover {
+      border-color: rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .footer-hub-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 36px;
+    }
+
+    .hub-pill-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .hub-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted-foreground);
+      white-space: nowrap;
+    }
+
+    .hub-val {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--foreground);
+      text-wrap: pretty;
+    }
+
+    .footer-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+
+    .footer-col-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+      color: var(--muted-foreground);
+    }
+
+    .footer-col-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-col-links a {
+      color: #a1a1aa;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 450;
+      transition: color var(--duration-fast) var(--ease-standard);
+      white-space: nowrap;
+    }
+
+    .footer-col-links a:hover {
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .giant-footer-wordmark {
+      font-family: var(--font-display);
+      font-size: clamp(52px, 15vw, 190px);
+      line-height: 0.88;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      text-align: center;
+      color: #ffffff;
+      user-select: none;
+      margin-bottom: 24px;
+      white-space: nowrap;
+      overflow: hidden;
+      width: 100%;
+      text-transform: uppercase;
+    }
+
+    .footer-bottom-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 450;
+      color: #71717a;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom-bar div {
+      text-wrap: pretty;
+    }
+
+    /* Mobile & Tablet Responsiveness */
+    @media (max-width: 1140px) {
+      .hollis-products-grid { grid-template-columns: repeat(3, 1fr); }
+      .hollis-hero-grid { grid-template-columns: 1fr 380px; }
+      .catalog-layout { grid-template-columns: 230px 1fr; gap: 24px; }
+      .footer-hub-strip { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    }
+
+    @media (max-width: 860px) {
+      .catalog-layout { grid-template-columns: 1fr; }
+      .hollis-filters-card { position: static; margin-bottom: 24px; }
+      .hollis-products-grid { grid-template-columns: repeat(2, 1fr); }
+      .hollis-hero-grid { grid-template-columns: 1fr; }
+      .hollis-hero-right { height: 160px; }
+      .nav-links { display: none; }
+      .footer-nav-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .grand-footer-card { padding: 44px 24px 28px; }
+    }
+
+    @media (max-width: 560px) {
+      .hollis-products-grid { grid-template-columns: 1fr; }
+      .hollis-hero-title { font-size: clamp(26px, 8vw, 36px); }
+      .footer-hub-strip { grid-template-columns: 1fr; padding: 14px 16px; }
+      .footer-nav-grid { grid-template-columns: 1fr; gap: 20px; }
+      .footer-cta-group { flex-direction: column; align-items: stretch; }
+      .btn-footer-cta, .btn-footer-secondary { width: 100%; justify-content: center; }
+      .footer-bottom-bar { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .giant-footer-wordmark { font-size: clamp(44px, 18vw, 84px); margin-bottom: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="fd-cursor-wrap" id="customCursorWrap" aria-hidden="true">
+    <div class="fd-cursor-dot" id="cursorDot"></div>
+    <div class="fd-cursor-ring" id="cursorRing">
+      <span class="fd-cursor-label" id="cursorLabel"></span>
+    </div>
+  </div>
+
+  <!-- MINIMALIST FULL-WIDTH STICKY HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <div class="site-header-inner">
+        
+        <a href="/" class="brand-link" data-cursor="Home">DROP B2B</a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="/inventory" class="nav-link active" data-cursor="Catalog">Catalog</a>
+          <a href="/#process" class="nav-link" data-cursor="Process">Process</a>
+          <a href="/#reviews" class="nav-link" data-cursor="Reviews">Reviews</a>
+          <a href="/#faqs" class="nav-link" data-cursor="FAQs">FAQs</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Theme" aria-label="Toggle Theme" data-cursor="Theme">
+            <svg id="sunIcon" width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42m12.72-12.72l1.42-1.42"/></svg>
+            <svg id="moonIcon" width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+
+          <a href="/manifest" class="header-manifest-btn" data-cursor="Manifest">
+            <span>PO Manifest</span>
+            <span class="manifest-count-tag" id="navManifestCount">0</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Hollis Hero Section -->
+  <section class="hollis-hero">
+    <div class="container">
+      <div class="hollis-hero-grid">
+        
+        <div class="hollis-hero-left">
+          <div class="hollis-breadcrumb">Catalog / <span id="breadcrumbCategory">Active Procurement</span></div>
+          <h1 class="hollis-hero-title" id="catalogHeroTitle">Wholesale Catalog</h1>
+          <p class="hollis-hero-desc" id="catalogHeroDesc">
+            Direct container lots for Morbi vitrified porcelain slabs and Tirupur combed cotton apparel. Filter by format, finish, price tier and godown stock.
+          </p>
+        </div>
+
+        <div class="hollis-hero-right">
+          <!-- 3D Stage Canvas -->
+          <div class="hollis-stage-canvas">
+            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80" alt="Material Stack" class="hollis-stage-img">
+          </div>
+
+          <!-- Floating Featured SKU Card (Matches Hollis Top-Right Featured Item) -->
+          <div class="hollis-floating-card" onclick="showModal('SKU-TILE-SLAB', 'Calacatta Porcelain Slab', '1200×600mm Porcelain Slabs. Water absorption <0.05%, modulus of rupture ≥45 N/mm².', '2 slabs / box (15.5 sq.ft)', '48 boxes / pallet', '24 boxes (372 sq.ft)', 'HSN 6907.21 (18% GST Credit)', 'Morbi Hub / Dankuni Ready', 24)" data-cursor="Inspect">
+            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=200&q=80" alt="Calacatta Slab" class="floating-thumb">
+            <div class="floating-meta">
+              <div class="floating-title">Calacatta Porcelain</div>
+              <div class="floating-spec">High Gloss, 1200×600mm</div>
+              <div class="floating-price">₹68 <span style="font-size:11px; font-weight:normal; color:var(--muted-foreground);">/ sq.ft</span></div>
+            </div>
+            <button class="floating-arrow-btn" onclick="event.stopPropagation(); quickAddFeatured();" title="Add to PO" data-cursor="Add">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Catalog Content with Left Filters and Right 4-Column Grid -->
+  <main class="container">
+    <div class="catalog-layout">
+      
+      <!-- LEFT SIDEBAR: FILTERS CARD (Hollis recreation) -->
+      <aside class="hollis-filters-card">
+        <div class="filters-header">
+          <h2 class="filters-title">Filters</h2>
+          <button class="filters-reset-btn" onclick="resetAllFilters()">Reset</button>
+        </div>
+
+        <!-- Format / Category Pills -->
+        <div class="filter-group">
+          <div class="filter-group-label">Format</div>
+          <div class="filter-pills-row">
+            <button class="filter-pill active" id="fPillAll" onclick="setCategoryFilter('all', this)" data-cursor="Filter">All <span class="pill-count">10</span></button>
+            <button class="filter-pill" id="fPillTiles" onclick="setCategoryFilter('tiles', this)" data-cursor="Filter">Vitrified <span class="pill-count">5</span></button>
+            <button class="filter-pill" id="fPillGarments" onclick="setCategoryFilter('garments', this)" data-cursor="Filter">Cotton <span class="pill-count">5</span></button>
+          </div>
+        </div>
+
+        <!-- Finish / Spec Pills -->
+        <div class="filter-group">
+          <div class="filter-group-label">Finish / Grade</div>
+          <div class="filter-pills-row">
+            <button class="filter-pill" data-spec="high-gloss" onclick="toggleSpecFilter('high-gloss', this)" data-cursor="Filter">High Gloss <span class="pill-count">2</span></button>
+            <button class="filter-pill" data-spec="anti-skid" onclick="toggleSpecFilter('anti-skid', this)" data-cursor="Filter">Anti-Skid <span class="pill-count">1</span></button>
+            <button class="filter-pill" data-spec="bio-washed" onclick="toggleSpecFilter('bio-washed', this)" data-cursor="Filter">Bio-Washed <span class="pill-count">2</span></button>
+            <button class="filter-pill" data-spec="terry" onclick="toggleSpecFilter('terry', this)" data-cursor="Filter">French Terry <span class="pill-count">1</span></button>
+            <button class="filter-pill" data-spec="selvedge" onclick="toggleSpecFilter('selvedge', this)" data-cursor="Filter">Raw Denim <span class="pill-count">1</span></button>
+          </div>
+        </div>
+
+        <!-- Rate Tier Distribution Bars (Hollis screenshot match) -->
+        <div class="filter-group">
+          <div class="filter-group-label">Wholesale Rate Tier</div>
+          <div class="rate-dist-list">
+            <div class="rate-dist-row" data-range="under-100" onclick="togglePriceTier('under-100', this)">
+              <span class="dist-label">Under ₹100</span>
+              <div class="dist-bar-track">
+                <div class="dist-bar-fill" style="width: 100%;"></div>
+              </div>
+              <span class="dist-count">5</span>
+            </div>
+            <div class="rate-dist-row" data-range="100-300" onclick="togglePriceTier('100-300', this)">
+              <span class="dist-label">₹100 to ₹300</span>
+              <div class="dist-bar-track">
+                <div class="dist-bar-fill" style="width: 20%;"></div>
+              </div>
+              <span class="dist-count">1</span>
+            </div>
+            <div class="rate-dist-row" data-range="300-600" onclick="togglePriceTier('300-600', this)">
+              <span class="dist-label">₹300 to ₹600</span>
+              <div class="dist-bar-track">
+                <div class="dist-bar-fill" style="width: 60%;"></div>
+              </div>
+              <span class="dist-count">3</span>
+            </div>
+            <div class="rate-dist-row" data-range="over-600" onclick="togglePriceTier('over-600', this)">
+              <span class="dist-label">Over ₹600</span>
+              <div class="dist-bar-track">
+                <div class="dist-bar-fill" style="width: 20%;"></div>
+              </div>
+              <span class="dist-count">1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Availability Toggle Switch -->
+        <div class="filter-group" style="margin-bottom:0;">
+          <div class="filter-group-label">Availability</div>
+          <div class="availability-row">
+            <span>In Dankuni Godown</span>
+            <label class="hollis-switch">
+              <input type="checkbox" id="stockToggle" checked onchange="toggleStockFilter(this)">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- RIGHT COLUMN: PRODUCTS -->
+      <section class="catalog-grid-area">
+        
+        <!-- Count and Sort Bar -->
+        <div class="catalog-grid-header">
+          <div class="products-count-badge" id="visibleProductsCount">10 products</div>
+          <div class="sort-dropdown-wrap">
+            <span class="sort-label">Sort by</span>
+            <select class="hollis-sort-select" onchange="sortProducts(this.value)" data-cursor="Select">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Rate: Low to High</option>
+              <option value="price-desc">Rate: High to Low</option>
+              <option value="name">Name A-Z</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 4-Column Product Grid -->
+        <div class="hollis-products-grid" id="productsGrid">
+          
+          <!-- Card 1: Bathroom Tiles -->
+          <article class="hollis-product-card" data-cat="tiles" data-spec="anti-skid" data-price="48" data-stock="true">
+            <div class="hollis-card-image-stage" onclick="showModal('SKU-TILE-BATH', 'Bathroom Vitrified Tile', '600×600mm Digital Vitrified Glazed Porcelain Tiles with R10 matte slip resistance and <0.05% water absorption.', '4 tiles / box (15.5 sq.ft)', '64 boxes / wooden crate', '32 boxes (500 sq.ft)', 'HSN 6907.21 (18% GST Credit)', 'Dankuni Buffer Depot', 32)" data-cursor="Inspect">
+              <span class="hollis-card-badge">HSN 6907</span>
+              <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80" alt="Bathroom Tiles" class="hollis-card-img">
+            </div>
+            <div class="hollis-card-info" onclick="showModal('SKU-TILE-BATH', 'Bathroom Vitrified Tile', '600×600mm Digital Vitrified Glazed Porcelain Tiles with R10 matte slip resistance and <0.05% water absorption.', '4 tiles / box (15.5 sq.ft)', '64 boxes / wooden crate', '32 boxes (500 sq.ft)', 'HSN 6907.21 (18% GST Credit)', 'Dankuni Buffer Depot', 32)" data-cursor="Inspect">
+              <h3 class="hollis-card-title">Bathroom Vitrified Tile</h3>
+              <p class="hollis-card-sub">Porcelain, Anti-Skid R10, 600×600mm</p>
+            </div>
+            <div class="hollis-card-bottom">
+              <div class="hollis-price-stock">
+                <span class="hollis-price-val">₹48 <span class="hollis-unit">/ sq.ft</span></span>
+                <span class="hollis-stock-tag"><span class="stock-dot"></span> In stock</span>
+              </div>
+              <button class="hollis-add-btn" onclick="quickAdd('SKU-TILE-BATH', 'Bathroom Vitrified Tile', '6907.21', 'boxes', 32, 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80', this)" title="Add 32 boxes MOQ to PO" data-cursor="Add">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2: Calacatta Slab -->
+          <article class="hollis-product-card" data-cat="tiles" data-spec="high-gloss" data-price="68" data-stock="true">
+            <div class="hollis-card-image-stage" onclick="showModal('SKU-TILE-SLAB', 'Calacatta Porcelain Slab', '1200×600mm Porcelain Slabs. Water absorption <0.05%, modulus of rupture ≥45 N/mm².', '2 slabs / box (15.5 sq.ft)', '48 boxes / pallet', '24 boxes (372 sq.ft)', 'HSN 6907.21 (18% GST Credit)', 'Morbi Hub / Dankuni Ready', 24)" data-cursor="Inspect">
+              <span class="hollis-card-badge">HSN 6907</span>
+              <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=600&q=80" alt="Calacatta Slab" class="hollis-card-img">
+            </div>
+            <div class="hollis-card-info" onclick="showModal('SKU-TILE-SLAB', 'Calacatta Porcelain Slab', '1200×600mm Porcelain Slabs. Water absorption <0.05%, modulus of rupture ≥45 N/mm².', '2 slabs / box (15.5 sq.ft)', '48 boxes / pallet', '24 boxes (372 sq.ft)', 'HSN 6907.21 (18% GST Credit)', 'Morbi Hub / Dankuni Ready', 24)" data-cursor="Inspect">
+              <h3 class="hollis-card-title">Calacatta Porcelain Slab</h3>
+              <p class="hollis-card-sub">Grade AAA, High Gloss, 1200×600mm</p>
+            </div>
+            <div class="hollis-card-bottom">
+              <div class="hollis-price-stock">
+                <span class="hollis-price-val">₹68 <span class="hollis-unit">/ sq.ft</span></span>
+                <span class="hollis-stock-tag"><span class="stock-dot"></span> In stock</span>
+              </div>
+              <button class="hollis-add-btn" onclick="quickAdd('SKU-TILE-SLAB', 'Calacatta Porcelain Slab', '6907.21', 'boxes', 24, 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=600&q=80', this)" title="Add 24 boxes MOQ to PO" data-cursor="Add">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3: Wood Plank -->
+          <article class="hollis-product-card" data-cat="tiles" data-spec="anti-skid" data-price="58" data-stock="true">
+            <div class="hollis-card-image-stage" onclick="showModal('SKU-TILE-WOOD', 'Natural Oak Wood Plank', '1200×200mm Wood-Look Vitrified Planks with authentic grain texture and low thermal expansion.', '6 planks / box (15.5 sq.ft)', '54 boxes / pallet', '36 boxes (558 sq.ft)', 'HSN 6907.21 (18% GST Credit)', 'Morbi Direct Hub', 36)" data-cursor="Inspect">
+              <span class="hollis-card-badge">HSN 6907</span>
+              <img src="https://images.unsplash.com/photo-1516455590571-18256e5bb9ff?auto=format&fit=crop&w=600&q=80" alt="Wood-Look Tiles" class="hollis-card-img">
+            </div>
+            <div class="hollis-card-info" onclick="showModal('SKU-TILE-WOOD', 'Natural Oak Wood Plank', '1200×200mm Wood-Look Vitrified Planks with authentic grain texture and low thermal expansion.', '6 planks / box (15.5 sq.ft)', '54 boxes / pallet', '36 boxes (558 sq.ft)', 'HSN 6907.21 (18% GST Credit)', 'Morbi Direct Hub', 36)" data-cursor="Inspect">
+              <h3 class="hollis-card-title">Natural Oak Wood Plank</h3>
+              <p class="hollis-card-sub">Wood-Look Vitrified, 1200×200mm</p>
+            </div>
+            <div class="hollis-card-bottom">
+              <div class="hollis-price-stock">
+                <span class="hollis-price-val">₹58 <span class="hollis-unit">/ sq.ft</span></span>
+                <span class="hollis-stock-tag"><span class="stock-dot"></span> In stock</span>
+              </div>
+              <button class="hollis-add-btn" onclick="quickAdd('SKU-TILE-WOOD', 'Natural Oak Wood Plank', '6907.21', 'boxes', 36, 'https://images.unsplash.com/photo-1516455590571-18256e5bb9ff?auto=format&fit=crop&w=600&q=80', this)" title="Add 36 boxes MOQ to PO" data-cursor="Add">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 4: Stone Cladding -->
+          <article class="hollis-product-card" data-cat="tiles" data-spec="anti-skid" data-price="44" data-stock="true">
+            <div class="hollis-card-image-stage" onclick="showModal('SKU-TILE-ELEV', 'Outdoor Stone Cladding', '450×300mm Exterior Elevation Cladding Tiles. Weatherproof, zero efflorescence, UV-resistant.', '8 tiles / box (11.6 sq.ft)', '72 boxes / pallet', '40 boxes (464 sq.ft)', 'HSN 6907.21 (18% GST Credit)', 'Dankuni Depot', 40)" data-cursor="Inspect">
+              <span class="hollis-card-badge">HSN 6907</span>
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="Stone Cladding" class="hollis-card-img">
+            </div>
+            <div class="hollis-card-info" onclick="showModal('SKU-TILE-ELEV', 'Outdoor Stone Cladding', '450×300mm Exterior Elevation Cladding Tiles. Weatherproof, zero efflorescence, UV-resistant.', '8 tiles / box (11.6 sq.ft)', '72 boxes / pallet', '40 boxes (464 sq.ft)', 'HSN 6907.21 (18% GST Credit)', 'Dankuni Depot', 40)" data-cursor="Inspect">
+              <h3 class="hollis-card-title">Outdoor Stone Cladding</h3>
+              <p class="hollis-card-sub">Weatherproof Slate, 450×300mm</p>
+            </div>
+            <div class="hollis-card-bottom">
+              <div class="hollis-price-stock">
+                <span class="hollis-price-val">₹44 <span class="hollis-unit">/ sq.ft</span></span>
+                <span class="hollis-stock-tag"><span class="stock-dot"></span> In stock</span>
+              </div>
+              <button class="hollis-add-btn" onclick="quickAdd('SKU-TILE-ELEV', 'Outdoor Stone Cladding', '6907.21', 'boxes', 40, 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80', this)" title="Add 40 boxes MOQ to PO" data-cursor="Add">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 5: Pool Mosaic -->
+          <article class="hollis-product-card" data-cat="tiles" data-spec="high-gloss" data-price="62" data-stock="true">
+            <div class="hollis-card-image-stage" onclick="showModal('SKU-TILE-MOSA', 'Swimming Pool Mosaic', '300×300mm Mesh-Mounted Glass Mosaic Tiles with zero water absorption for aquatic centers.', '11 sheets / box (10.6 sq.ft)', '80 boxes / pallet', '25 boxes (265 sq.ft)', 'HSN 6907.21 (18% GST Credit)', 'Morbi Hub', 25)" data-cursor="Inspect">
+              <span class="hollis-card-badge">HSN 6907</span>
+              <img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=600&q=80" alt="Mosaic Tiles" class="hollis-card-img">
+            </div>
+            <div class="hollis-card-info" onclick="showModal('SKU-TILE-MOSA', 'Swimming Pool Mosaic', '300×300mm Mesh-Mounted Glass Mosaic Tiles with zero water absorption for aquatic centers.', '11 sheets / box (10.6 sq.ft)', '80 boxes / pallet', '25 boxes (265 sq.ft)', 'HSN 6907.21 (18% GST Credit)', 'Morbi Hub', 25)" data-cursor="Inspect">
+              <h3 class="hollis-card-title">Swimming Pool Mosaic</h3>
+              <p class="hollis-card-sub">Cobalt Blue, Vitrified Mesh, 300×300mm</p>
+            </div>
+            <div class="hollis-card-bottom">
+              <div class="hollis-price-stock">
+                <span class="hollis-price-val">₹62 <span class="hollis-unit">/ sq.ft</span></span>
+                <span class="hollis-stock-tag"><span class="stock-dot"></span> In stock</span>
+              </div>
+              <button class="hollis-add-btn" onclick="quickAdd('SKU-TILE-MOSA', 'Swimming Pool Mosaic', '6907.21', 'boxes', 25, 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=600&q=80', this)" title="Add 25 boxes MOQ to PO" data-cursor="Add">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 6: Cotton Tees -->
+          <article class="hollis-product-card" data-cat="garments" data-spec="bio-washed" data-price="210" data-stock="true">
+            <div class="hollis-card-image-stage" onclick="showModal('SKU-GAR-TEE', '220 GSM Bio-Washed Tees', '100% Combed Compact Cotton 220 GSM crewneck t-shirts. Reactive dyed with zero bleeding.', '25 pcs / poly master pack', '100 pcs / carton', '50 pcs (2 master packs)', 'HSN 6205.20 (5% GST Credit)', 'Tirupur Mill Line', 50)" data-cursor="Inspect">
+              <span class="hollis-card-badge">HSN 6205</span>
+              <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=600&q=80" alt="Cotton Tees" class="hollis-card-img">
+            </div>
+            <div class="hollis-card-info" onclick="showModal('SKU-GAR-TEE', '220 GSM Bio-Washed Tees', '100% Combed Compact Cotton 220 GSM crewneck t-shirts. Reactive dyed with zero bleeding.', '25 pcs / poly master pack', '100 pcs / carton', '50 pcs (2 master packs)', 'HSN 6205.20 (5% GST Credit)', 'Tirupur Mill Line', 50)" data-cursor="Inspect">
+              <h3 class="hollis-card-title">220 GSM Bio-Washed Tees</h3>
+              <p class="hollis-card-sub">100% Combed Cotton, Pre-Shrunk, Tirupur</p>
+            </div>
+            <div class="hollis-card-bottom">
+              <div class="hollis-price-stock">
+                <span class="hollis-price-val">₹210 <span class="hollis-unit">/ pc</span></span>
+                <span class="hollis-stock-tag"><span class="stock-dot"></span> In stock</span>
+              </div>
+              <button class="hollis-add-btn" onclick="quickAdd('SKU-GAR-TEE', '220 GSM Bio-Washed Tees', '6205.20', 'pcs', 50, 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=600&q=80', this)" title="Add 50 pcs MOQ to PO" data-cursor="Add">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 7: Heavy Hoodie -->
+          <article class="hollis-product-card" data-cat="garments" data-spec="terry" data-price="590" data-stock="true">
+            <div class="hollis-card-image-stage" onclick="showModal('SKU-GAR-HOOD', '380 GSM Heavy Terry Hoodie', 'Heavyweight 380 GSM unbrushed loopback cotton fleece. Double-needle stitch construction.', '12 pcs / bundle', '48 pcs / export bale', '24 pcs (2 bundles)', 'HSN 6205.20 (5% GST Credit)', 'Tirupur Hub', 24)" data-cursor="Inspect">
+              <span class="hollis-card-badge">HSN 6205</span>
+              <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=80" alt="Terry Hoodie" class="hollis-card-img">
+            </div>
+            <div class="hollis-card-info" onclick="showModal('SKU-GAR-HOOD', '380 GSM Heavy Terry Hoodie', 'Heavyweight 380 GSM unbrushed loopback cotton fleece. Double-needle stitch construction.', '12 pcs / bundle', '48 pcs / export bale', '24 pcs (2 bundles)', 'HSN 6205.20 (5% GST Credit)', 'Tirupur Hub', 24)" data-cursor="Inspect">
+              <h3 class="hollis-card-title">380 GSM Terry Hoodie</h3>
+              <p class="hollis-card-sub">Loopback French Terry, Drop Shoulder</p>
+            </div>
+            <div class="hollis-card-bottom">
+              <div class="hollis-price-stock">
+                <span class="hollis-price-val">₹590 <span class="hollis-unit">/ pc</span></span>
+                <span class="hollis-stock-tag"><span class="stock-dot"></span> In stock</span>
+              </div>
+              <button class="hollis-add-btn" onclick="quickAdd('SKU-GAR-HOOD', '380 GSM Terry Hoodie', '6205.20', 'pcs', 24, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=80', this)" title="Add 24 pcs MOQ to PO" data-cursor="Add">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 8: Raw Denim -->
+          <article class="hollis-product-card" data-cat="garments" data-spec="selvedge" data-price="740" data-stock="true">
+            <div class="hollis-card-image-stage" onclick="showModal('SKU-GAR-DENIM', '13.5oz Raw Selvedge Denim', 'Shuttle-loomed 13.5oz raw rigid selvedge denim. Pure indigo rope dyed yarn from Surat mills.', '10 pcs / pack', '40 pcs / wooden pallet', '20 pcs (2 packs)', 'HSN 6205.20 (5% GST Credit)', 'Surat Hub', 20)" data-cursor="Inspect">
+              <span class="hollis-card-badge">HSN 6205</span>
+              <img src="https://images.unsplash.com/photo-1542272604-780c96856592?auto=format&fit=crop&w=600&q=80" alt="Selvedge Denim" class="hollis-card-img">
+            </div>
+            <div class="hollis-card-info" onclick="showModal('SKU-GAR-DENIM', '13.5oz Raw Selvedge Denim', 'Shuttle-loomed 13.5oz raw rigid selvedge denim. Pure indigo rope dyed yarn from Surat mills.', '10 pcs / pack', '40 pcs / wooden pallet', '20 pcs (2 packs)', 'HSN 6205.20 (5% GST Credit)', 'Surat Hub', 20)" data-cursor="Inspect">
+              <h3 class="hollis-card-title">13.5oz Raw Selvedge Denim</h3>
+              <p class="hollis-card-sub">Ring-Spun Indigo, Red Selvedge Line</p>
+            </div>
+            <div class="hollis-card-bottom">
+              <div class="hollis-price-stock">
+                <span class="hollis-price-val">₹740 <span class="hollis-unit">/ pc</span></span>
+                <span class="hollis-stock-tag"><span class="stock-dot"></span> In stock</span>
+              </div>
+              <button class="hollis-add-btn" onclick="quickAdd('SKU-GAR-DENIM', '13.5oz Raw Selvedge Denim', '6205.20', 'pcs', 20, 'https://images.unsplash.com/photo-1542272604-780c96856592?auto=format&fit=crop&w=600&q=80', this)" title="Add 20 pcs MOQ to PO" data-cursor="Add">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 9: French Flax Linen -->
+          <article class="hollis-product-card" data-cat="garments" data-spec="bio-washed" data-price="620" data-stock="true">
+            <div class="hollis-card-image-stage" onclick="showModal('SKU-GAR-LINEN', 'Pure French Flax Linen Shirt', '100% Normandy flax linen resort-collar shirts. Enzyme pre-washed for soft handfeel.', '12 pcs / bundle', '48 pcs / carton', '24 pcs (2 bundles)', 'HSN 6205.20 (5% GST Credit)', 'Tirupur Export Line', 24)" data-cursor="Inspect">
+              <span class="hollis-card-badge">HSN 6205</span>
+              <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=600&q=80" alt="Linen Shirt" class="hollis-card-img">
+            </div>
+            <div class="hollis-card-info" onclick="showModal('SKU-GAR-LINEN', 'Pure French Flax Linen Shirt', '100% Normandy flax linen resort-collar shirts. Enzyme pre-washed for soft handfeel.', '12 pcs / bundle', '48 pcs / carton', '24 pcs (2 bundles)', 'HSN 6205.20 (5% GST Credit)', 'Tirupur Export Line', 24)" data-cursor="Inspect">
+              <h3 class="hollis-card-title">Pure French Flax Linen</h3>
+              <p class="hollis-card-sub">Enzyme Softened, 100% Flax Weave</p>
+            </div>
+            <div class="hollis-card-bottom">
+              <div class="hollis-price-stock">
+                <span class="hollis-price-val">₹620 <span class="hollis-unit">/ pc</span></span>
+                <span class="hollis-stock-tag"><span class="stock-dot"></span> In stock</span>
+              </div>
+              <button class="hollis-add-btn" onclick="quickAdd('SKU-GAR-LINEN', 'Pure French Flax Linen', '6205.20', 'pcs', 24, 'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=600&q=80', this)" title="Add 24 pcs MOQ to PO" data-cursor="Add">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 10: Fleece Joggers -->
+          <article class="hollis-product-card" data-cat="garments" data-spec="bio-washed" data-price="480" data-stock="true">
+            <div class="hollis-card-image-stage" onclick="showModal('SKU-GAR-JOGGER', 'Cotton Fleece Joggers', '320 GSM brushed fleece athletic pants with ribbed waistband and custom drawstrings.', '18 pcs / bundle', '72 pcs / master carton', '36 pcs (2 bundles)', 'HSN 6205.20 (5% GST Credit)', 'Tirupur Hub', 36)" data-cursor="Inspect">
+              <span class="hollis-card-badge">HSN 6205</span>
+              <img src="https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=600&q=80" alt="Cotton Joggers" class="hollis-card-img">
+            </div>
+            <div class="hollis-card-info" onclick="showModal('SKU-GAR-JOGGER', 'Cotton Fleece Joggers', '320 GSM brushed fleece athletic pants with ribbed waistband and custom drawstrings.', '18 pcs / bundle', '72 pcs / master carton', '36 pcs (2 bundles)', 'HSN 6205.20 (5% GST Credit)', 'Tirupur Hub', 36)" data-cursor="Inspect">
+              <h3 class="hollis-card-title">Cotton Fleece Joggers</h3>
+              <p class="hollis-card-sub">320 GSM Brushed Fleece, Deep Pockets</p>
+            </div>
+            <div class="hollis-card-bottom">
+              <div class="hollis-price-stock">
+                <span class="hollis-price-val">₹480 <span class="hollis-unit">/ pc</span></span>
+                <span class="hollis-stock-tag"><span class="stock-dot"></span> In stock</span>
+              </div>
+              <button class="hollis-add-btn" onclick="quickAdd('SKU-GAR-JOGGER', 'Cotton Fleece Joggers', '6205.20', 'pcs', 36, 'https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=600&q=80', this)" title="Add 36 pcs MOQ to PO" data-cursor="Add">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- GRAND ACCENT CARD FOOTER -->
+  <footer class="grand-footer-section">
+    <div class="container">
+      <div class="grand-footer-card">
+        
+        <div class="footer-top-row">
+          <div class="footer-status-pill">
+            <span class="footer-status-live-dot"></span>
+            <span>Dankuni Terminal Active · Next Morbi Dispatch 04:00 AM · FTL Freight</span>
+          </div>
+          <h2 class="footer-heading-huge">Your wholesale corridor starts here.</h2>
+          <p class="footer-sub-lead">Factory-direct containers. 48-hour Dankuni dispatch to West Bengal and Eastern India godowns.</p>
+          <div class="footer-cta-group">
+            <a href="/inventory" class="btn-footer-cta" data-cursor="Catalog">
+              <span>Browse Catalog</span>
+              <span>→</span>
+            </a>
+            <a href="/manifest" class="btn-footer-secondary" data-cursor="Manifest">
+              <span>Fast PO Manifest</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Logistics Hub & Compliance Strip -->
+        <div class="footer-hub-strip">
+          <div class="hub-pill-item">
+            <span class="hub-label">Dankuni Central Depot</span>
+            <span class="hub-val">DKAE Railhead, Hooghly · Ready Buffer</span>
+          </div>
+          <div class="hub-pill-item">
+            <span class="hub-label">Morbi Ceramic Hub</span>
+            <span class="hub-val">68h FTL Direct · 0% Transit Loss</span>
+          </div>
+          <div class="hub-pill-item">
+            <span class="hub-label">Tirupur Apparel Line</span>
+            <span class="hub-val">220 GSM Bio-Washed · Combed Cotton</span>
+          </div>
+          <div class="hub-pill-item">
+            <span class="hub-label">Corporate Invoicing</span>
+            <span class="hub-val">GSTIN: 19AAACD4929Q1Z8 · Clean ITC</span>
+          </div>
+        </div>
+
+        <div class="footer-nav-grid">
+          <div>
+            <div class="footer-col-title">Directory</div>
+            <ul class="footer-col-links">
+              <li><a href="/inventory?cat=tiles" data-cursor="Tiles">Vitrified Slabs</a></li>
+              <li><a href="/inventory?cat=tiles" data-cursor="Tiles">Bathroom Tiles</a></li>
+              <li><a href="/inventory?cat=garments" data-cursor="Garments">Combed Cotton Tees</a></li>
+              <li><a href="/inventory?cat=garments" data-cursor="Garments">French Terry Hoodies</a></li>
+              <li><a href="/inventory?cat=garments" data-cursor="Garments">13.5oz Raw Denim</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-col-title">Freight Hubs</div>
+            <ul class="footer-col-links">
+              <li><a href="javascript:void(0)" data-cursor="Hub">Kolkata (Dankuni Park)</a></li>
+              <li><a href="javascript:void(0)" data-cursor="Hub">Morbi Ceramics (GJ)</a></li>
+              <li><a href="javascript:void(0)" data-cursor="Hub">Tirupur Apparel (TN)</a></li>
+              <li><a href="javascript:void(0)" data-cursor="Hub">Surat Textile Corridor</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-col-title">Compliance</div>
+            <ul class="footer-col-links">
+              <li><a href="javascript:void(0)" data-cursor="Audit">HSN 6907 Audits (18% GST)</a></li>
+              <li><a href="javascript:void(0)" data-cursor="Audit">HSN 6205 E-way Bills (5% GST)</a></li>
+              <li><a href="javascript:void(0)" data-cursor="Credit">Net 30 Revolving Credit</a></li>
+              <li><a href="javascript:void(0)" data-cursor="Warranty">Breakage Guarantee Signoff</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-col-title">Trade Desk</div>
+            <ul class="footer-col-links">
+              <li><a href="/manifest" data-cursor="PO">Generate PO Manifest</a></li>
+              <li><a href="https://wa.me/?text=Hello+Kolkata+Wholesale+Desk" target="_blank" data-cursor="Chat">WhatsApp Desk (&lt; 90s)</a></li>
+              <li><a href="mailto:orders@dropb2b.in" data-cursor="Email">orders@dropb2b.in</a></li>
+              <li><a href="tel:+913326590180" data-cursor="Call">+91 33 2659 0180</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Giant Full-Width Wordmark Watermark (White Colour) -->
+        <div class="giant-footer-wordmark">DROP</div>
+
+        <div class="footer-bottom-bar">
+          <div>© 2026 DROP B2B Distribution. Kolkata Dankuni Central Depot (DKAE Railhead).</div>
+          <div>GSTIN: 19AAACD4929Q1Z8 · Minimalist Wholesale Architecture · Zero Broker Overhead</div>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- Technical Spec Modal -->
+  <div class="spec-modal-backdrop" id="specModal" onclick="handleModalClick(event)">
+    <div class="spec-modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <span style="font-family:var(--font-mono); font-size:11px; background:var(--muted); padding:3px 8px; border-radius:4px; font-weight:600;" id="modalSku">SKU</span>
+        <button onclick="closeModal()" style="background:none; border:0; font-size:22px; cursor:pointer; color:var(--muted-foreground);">&times;</button>
+      </div>
+      <h3 style="font-family:var(--font-display); font-size:20px; font-weight:700; margin-bottom:6px;" id="modalTitle">Title</h3>
+      <p style="font-size:13.5px; color:var(--muted-foreground); margin-bottom:14px; line-height:1.5;" id="modalDesc">Desc</p>
+      
+      <table class="specs-table" id="modalTable"></table>
+
+      <div class="modal-stepper-row">
+        <div class="modal-stepper">
+          <button class="modal-step-btn" onclick="stepModalQty(-1)">-</button>
+          <span class="modal-step-qty" id="modalQtyDisplay">24</span>
+          <button class="modal-step-btn" onclick="stepModalQty(1)">+</button>
+        </div>
+        <button class="btn-modal-add" id="btnModalAdd" onclick="addFromModal()" data-cursor="Add">Add to PO Manifest</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="hollis-toast" id="hollisToast">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toastMsg">Added to PO Manifest</span>
+  </div>
+
+  <script>
+    /* 1. Theme Toggle */
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('sunIcon').style.display = isDark ? 'block' : 'none';
+      document.getElementById('moonIcon').style.display = isDark ? 'none' : 'block';
+      localStorage.setItem('drop_theme', isDark ? 'dark' : 'light');
+    }
+
+    if (localStorage.getItem('drop_theme') === 'light') {
+      document.documentElement.classList.remove('dark');
+      const sun = document.getElementById('sunIcon');
+      const moon = document.getElementById('moonIcon');
+      if (sun && moon) {
+        sun.style.display = 'none';
+        moon.style.display = 'block';
+      }
+    }
+
+    /* 2. MINIMALIST STICKY HEADER SCROLL BLUR */
+    const siteHeader = document.getElementById('siteHeader');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 12) {
+        siteHeader.classList.add('is-scrolled');
+      } else {
+        siteHeader.classList.remove('is-scrolled');
+      }
+    }, { passive: true });
+
+    /* 3. Custom Cursor with spring physics */
+    const dot = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    let mouseX = -100, mouseY = -100;
+    let ringX = -100, ringY = -100;
+    let vx = 0, vy = 0;
+    const stiffness = 380;
+    const damping = 30;
+    let isMoving = false;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      dot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+      if (!isMoving) {
+        isMoving = true;
+        requestAnimationFrame(updateCursorRing);
+      }
+    });
+
+    function updateCursorRing() {
+      const dt = 0.016;
+      const ax = (mouseX - ringX) * stiffness - vx * damping;
+      const ay = (mouseY - ringY) * stiffness - vy * damping;
+      vx += ax * dt;
+      vy += ay * dt;
+      ringX += vx * dt;
+      ringY += vy * dt;
+
+      ring.style.transform = `translate(${ringX}px, ${ringY}px)`;
+
+      if (Math.abs(mouseX - ringX) > 0.1 || Math.abs(mouseY - ringY) > 0.1 || Math.abs(vx) > 0.1 || Math.abs(vy) > 0.1) {
+        requestAnimationFrame(updateCursorRing);
+      } else {
+        isMoving = false;
+      }
+    }
+
+    const cursorWrap = document.getElementById('customCursorWrap');
+    document.addEventListener('mouseover', (e) => {
+      const target = e.target.closest('a, button, [role="button"], input, select, [data-cursor], .hollis-product-card, .hollis-floating-card');
+      if (target) {
+        ring.classList.add('is-disc');
+        if (cursorWrap) cursorWrap.classList.add('is-hovering');
+      } else {
+        ring.classList.remove('is-disc');
+        if (cursorWrap) cursorWrap.classList.remove('is-hovering');
+      }
+    });
+
+    /* 4. Filtering State Engine (Hollis Layout) */
+    let activeCat = 'all';
+    let activeSpec = null;
+    let activePriceTier = null;
+    let onlyInStock = true;
+
+    function applyFilters() {
+      const cards = document.querySelectorAll('.hollis-product-card');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const cat = card.getAttribute('data-cat');
+        const spec = card.getAttribute('data-spec');
+        const price = parseFloat(card.getAttribute('data-price'));
+        const stock = card.getAttribute('data-stock') === 'true';
+
+        let show = true;
+
+        if (activeCat !== 'all' && cat !== activeCat) show = false;
+        if (activeSpec && spec !== activeSpec) show = false;
+        if (onlyInStock && !stock) show = false;
+
+        if (activePriceTier) {
+          if (activePriceTier === 'under-100' && price >= 100) show = false;
+          else if (activePriceTier === '100-300' && (price < 100 || price > 300)) show = false;
+          else if (activePriceTier === '300-600' && (price < 300 || price > 600)) show = false;
+          else if (activePriceTier === 'over-600' && price <= 600) show = false;
+        }
+
+        card.style.display = show ? 'flex' : 'none';
+        if (show) visibleCount++;
+      });
+
+      document.getElementById('visibleProductsCount').innerText = `${visibleCount} products`;
+    }
+
+    function setCategoryFilter(cat, btn) {
+      activeCat = cat;
+
+      // Update Sidebar Pills
+      document.querySelectorAll('#fPillAll, #fPillTiles, #fPillGarments').forEach(p => p.classList.remove('active'));
+      if (cat === 'all') document.getElementById('fPillAll')?.classList.add('active');
+      if (cat === 'tiles') document.getElementById('fPillTiles')?.classList.add('active');
+      if (cat === 'garments') document.getElementById('fPillGarments')?.classList.add('active');
+
+      // Update Hero Titles
+      const titleEl = document.getElementById('catalogHeroTitle');
+      const descEl = document.getElementById('catalogHeroDesc');
+      const breadcrumbEl = document.getElementById('breadcrumbCategory');
+
+      if (cat === 'tiles') {
+        titleEl.innerText = 'Ceramic & Vitrified';
+        descEl.innerText = 'Morbi container-grade glazed porcelain slabs, anti-skid bathroom tiles, and heavy exterior elevation cladding.';
+        breadcrumbEl.innerText = 'Morbi Vitrified Slabs';
+      } else if (cat === 'garments') {
+        titleEl.innerText = 'Combed Cotton';
+        descEl.innerText = 'Tirupur 220 GSM bio-washed tees, 380 GSM loopback French Terry hoodies, raw selvedge denim, and pure flax linen.';
+        breadcrumbEl.innerText = 'Tirupur Apparel Lots';
+      } else {
+        titleEl.innerText = 'Wholesale Catalog';
+        descEl.innerText = 'Direct container lots for Morbi vitrified porcelain slabs and Tirupur combed cotton apparel. Filter by format, finish, price tier and godown stock.';
+        breadcrumbEl.innerText = 'Active Procurement';
+      }
+
+      applyFilters();
+    }
+
+    function toggleSpecFilter(spec, btn) {
+      if (activeSpec === spec) {
+        activeSpec = null;
+        btn.classList.remove('active');
+      } else {
+        document.querySelectorAll('.filter-pills-row [data-spec]').forEach(b => b.classList.remove('active'));
+        activeSpec = spec;
+        btn.classList.add('active');
+      }
+      applyFilters();
+    }
+
+    function togglePriceTier(tier, row) {
+      if (activePriceTier === tier) {
+        activePriceTier = null;
+        row.classList.remove('active');
+      } else {
+        document.querySelectorAll('.rate-dist-row').forEach(r => r.classList.remove('active'));
+        activePriceTier = tier;
+        row.classList.add('active');
+      }
+      applyFilters();
+    }
+
+    function toggleStockFilter(checkbox) {
+      onlyInStock = checkbox.checked;
+      applyFilters();
+    }
+
+    function resetAllFilters() {
+      activeCat = 'all';
+      activeSpec = null;
+      activePriceTier = null;
+      onlyInStock = true;
+      document.getElementById('stockToggle').checked = true;
+
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      document.getElementById('fPillAll').classList.add('active');
+      document.getElementById('navPillAll').classList.add('active');
+      document.querySelectorAll('.rate-dist-row').forEach(r => r.classList.remove('active'));
+
+      setCategoryFilter('all', document.getElementById('fPillAll'));
+    }
+
+    /* 5. Sorting Engine */
+    function sortProducts(criterion) {
+      const grid = document.getElementById('productsGrid');
+      const cards = Array.from(grid.querySelectorAll('.hollis-product-card'));
+
+      cards.sort((a, b) => {
+        const priceA = parseFloat(a.getAttribute('data-price'));
+        const priceB = parseFloat(b.getAttribute('data-price'));
+        const nameA = a.querySelector('.hollis-card-title').innerText.toLowerCase();
+        const nameB = b.querySelector('.hollis-card-title').innerText.toLowerCase();
+
+        if (criterion === 'price-asc') return priceA - priceB;
+        if (criterion === 'price-desc') return priceB - priceA;
+        if (criterion === 'name') return nameA.localeCompare(nameB);
+        return 0; // default featured order
+      });
+
+      cards.forEach(card => grid.appendChild(card));
+    }
+
+    /* 6. Quick Add to PO Manifest with Hollis micro-animation */
+    function quickAdd(sku, name, hsn, unit, qty, img, btn) {
+      const raw = localStorage.getItem('drop_manifest');
+      const manifest = raw ? JSON.parse(raw) : {};
+
+      manifest[sku] = {
+        name,
+        hsn,
+        unit,
+        qty: (manifest[sku] ? manifest[sku].qty : 0) + qty,
+        img
+      };
+
+      localStorage.setItem('drop_manifest', JSON.stringify(manifest));
+      updateManifestBadge();
+
+      // Hollis button checkmark reaction
+      if (btn) {
+        btn.classList.add('is-added');
+        btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>`;
+        setTimeout(() => {
+          btn.classList.remove('is-added');
+          btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>`;
+        }, 900);
+      }
+
+      showToast(`Added ${qty} ${unit} to PO Manifest`);
+    }
+
+    function quickAddFeatured() {
+      quickAdd('SKU-TILE-SLAB', 'Calacatta Porcelain Slab', '6907.21', 'boxes', 24, 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=600&q=80', null);
+    }
+
+    function updateManifestBadge() {
+      const raw = localStorage.getItem('drop_manifest');
+      const count = raw ? Object.keys(JSON.parse(raw)).length : 0;
+      document.getElementById('navManifestCount').innerText = count;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('hollisToast');
+      document.getElementById('toastMsg').innerText = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function focusSearch() {
+      const title = document.getElementById('catalogHeroTitle');
+      title.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* 7. Modal Technical Spec Sheet */
+    let currentModalSkuData = null;
+    let modalQty = 24;
+
+    function showModal(sku, title, desc, pack, load, moq, hsn, hub, defaultQty) {
+      modalQty = defaultQty || 24;
+      currentModalSkuData = { sku, title, hsn, defaultQty };
+
+      document.getElementById('modalSku').innerText = sku;
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalDesc').innerText = desc;
+      document.getElementById('modalQtyDisplay').innerText = modalQty;
+      document.getElementById('modalTable').innerHTML = `
+        <tr><td>Standard Packaging</td><td>${pack}</td></tr>
+        <tr><td>Pallet / Crate Load</td><td>${load}</td></tr>
+        <tr><td>Minimum Order (MOQ)</td><td>${moq}</td></tr>
+        <tr><td>HSN Classification</td><td>${hsn}</td></tr>
+        <tr><td>Dispatched From</td><td>${hub}</td></tr>
+      `;
+      document.getElementById('specModal').style.display = 'grid';
+    }
+
+    function stepModalQty(delta) {
+      modalQty = Math.max(1, modalQty + (delta * (currentModalSkuData?.defaultQty || 12)));
+      document.getElementById('modalQtyDisplay').innerText = modalQty;
+    }
+
+    function addFromModal() {
+      if (!currentModalSkuData) return;
+      quickAdd(currentModalSkuData.sku, currentModalSkuData.title, currentModalSkuData.hsn, 'units', modalQty, '', null);
+      closeModal();
+    }
+
+    function closeModal() {
+      document.getElementById('specModal').style.display = 'none';
+    }
+
+    function handleModalClick(e) {
+      if (e.target === document.getElementById('specModal')) closeModal();
+    }
+
+    // URL parameter support (?cat=garments or ?cat=tiles)
+    window.addEventListener('DOMContentLoaded', () => {
+      updateManifestBadge();
+      const urlParams = new URLSearchParams(window.location.search);
+      const catParam = urlParams.get('cat');
+      if (catParam === 'garments' || catParam === 'tiles') {
+        setCategoryFilter(catParam, null);
+      }
+    });
+  </script>
+</body>
+</html>

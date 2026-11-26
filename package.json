@@ -1,0 +1,19 @@
+{
+  "name": "drop-b2b-wholesale",
+  "version": "1.0.0",
+  "description": "DROP B2B - Wholesale Procurement Platform for Morbi Ceramic Tiles and Tirupur Cotton Garments",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "ecommerce",
+    "b2b",
+    "wholesale",
+    "tiles",
+    "garments",
+    "logistics"
+  ],
+  "author": "carbonthecoder",
+  "license": "MIT"
+}

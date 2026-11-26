@@ -1,0 +1,2144 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>DROP B2B Wholesale Distribution</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2309090b'/><text x='16' y='22' font-family='sans-serif' font-size='18' font-weight='600' fill='%23ffffff' text-anchor='middle'>D</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS (Exact dark color: rgb(9, 9, 11) -> #09090b)
+       ========================================================================== */
+    :root {
+      --font-display: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+      --background: #ffffff;
+      --foreground: #09090b;
+      --card: #ffffff;
+      --card-foreground: #09090b;
+      --muted: #f4f4f5;
+      --muted-foreground: #71717a;
+      --border: rgba(0, 0, 0, 0.08);
+      --accent-fill: #2563eb;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --radius-full: 9999px;
+
+      --container-max: 1200px;
+      --gutter: 24px;
+      --duration-fast: 180ms;
+      --ease-standard: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html.dark {
+      --background: #09090b;
+      --foreground: #f4f4f5;
+      --card: #121215;
+      --card-foreground: #f4f4f5;
+      --muted: #18181b;
+      --muted-foreground: #a1a1aa;
+      --border: rgba(255, 255, 255, 0.09);
+      --accent-fill: #3b82f6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      overflow-wrap: break-word;
+      word-break: normal;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      text-wrap: balance;
+      overflow-wrap: break-word;
+      word-break: normal;
+    }
+
+    p, li {
+      text-wrap: pretty;
+      overflow-wrap: break-word;
+      word-break: normal;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background-color 280ms var(--ease-standard), color 280ms var(--ease-standard);
+      padding-bottom: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    /* ==========================================================================
+       CUSTOM CURSOR COMPONENT (npx shadcn@latest add custom-cursor.json)
+       ========================================================================== */
+    .fd-cursor-wrap {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      overflow: hidden;
+    }
+
+    .fd-cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 5px;
+      background: #ffffff;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: opacity 160ms ease, transform 160ms ease;
+      mix-blend-mode: difference;
+      will-change: transform;
+    }
+
+    .fd-cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 24px;
+      height: 24px;
+      border: 1.25px solid rgba(255, 255, 255, 0.45);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: width 200ms cubic-bezier(0.16, 1, 0.3, 1),
+                  height 200ms cubic-bezier(0.16, 1, 0.3, 1),
+                  background-color 200ms ease,
+                  border-color 200ms ease,
+                  opacity 160ms ease;
+      mix-blend-mode: difference;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+    }
+
+    .fd-cursor-label {
+      display: none !important;
+    }
+
+    .fd-cursor-ring.is-disc {
+      width: 36px;
+      height: 36px;
+      border-width: 1.5px;
+      border-color: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.14);
+      mix-blend-mode: difference;
+      box-shadow: none;
+    }
+
+    .fd-cursor-wrap.is-hovering .fd-cursor-dot {
+      opacity: 0.35;
+      transform: translate(-50%, -50%) scale(0.7);
+    }
+
+    @media (pointer: coarse) {
+      .fd-cursor-wrap { display: none !important; }
+    }
+
+    /* ==========================================================================
+       MINIMALIST CLEAN HEADER (FULL WIDTH · LITE BLUR ON SCROLL · NO ISLAND)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 500;
+      width: 100%;
+      background: var(--background);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 200ms ease, border-color 200ms ease, backdrop-filter 200ms ease;
+    }
+
+    .site-header.is-scrolled {
+      background: rgba(9, 9, 11, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    html:not(.dark) .site-header.is-scrolled {
+      background: rgba(245, 245, 243, 0.85);
+    }
+
+    .site-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+
+    .brand-link {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--foreground);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      color: var(--muted-foreground);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: color 150ms ease;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--foreground);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted-foreground);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+
+    .theme-btn:hover {
+      color: var(--foreground);
+      border-color: var(--foreground);
+    }
+
+    .header-manifest-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--foreground);
+      color: var(--background);
+      font-size: 13px;
+      font-weight: 600;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: var(--radius-full);
+      text-decoration: none;
+      transition: opacity 150ms ease;
+    }
+
+    .header-manifest-btn:hover { opacity: 0.88; }
+
+    .manifest-count-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--background);
+      color: var(--foreground);
+      padding: 1px 6px;
+      border-radius: var(--radius-full);
+    }
+
+    /* ==========================================================================
+       SCROLL REVEAL ANIMATIONS (SMOOTH PREMIUM DRIFT)
+       ========================================================================== */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s var(--ease-smooth), transform 0.85s var(--ease-smooth);
+      will-change: opacity, transform;
+    }
+
+    .reveal-on-scroll.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger-1 { transition-delay: 0.08s; }
+    .stagger-2 { transition-delay: 0.16s; }
+    .stagger-3 { transition-delay: 0.24s; }
+    .stagger-4 { transition-delay: 0.32s; }
+
+    /* ==========================================================================
+       SECTION 1: HERO (TILES & GARMENTS DUAL AESTHETIC STAGE)
+       ========================================================================== */
+    .hero-classic-section {
+      padding-top: 50px;
+      padding-bottom: 60px;
+    }
+
+    /* Category Pill Selector */
+    .hero-cat-selector {
+      display: inline-flex;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: var(--radius-full);
+      margin-bottom: 24px;
+    }
+
+    .hero-cat-toggle-btn {
+      padding: 7px 18px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 600;
+      border: 0;
+      background: transparent;
+      color: var(--muted-foreground);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all var(--duration-fast) var(--ease-standard);
+    }
+
+    .hero-cat-toggle-btn.active {
+      background: var(--foreground);
+      color: var(--background);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Huge Headline Row with Arrow */
+    .hero-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 24px;
+      margin-bottom: 18px;
+    }
+
+    .hero-huge-word {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 10vw, 118px);
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+      color: var(--foreground);
+      transition: opacity 200ms ease;
+    }
+
+    .hero-arrow-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all var(--duration-fast) var(--ease-standard);
+      flex-shrink: 0;
+      margin-bottom: 8px;
+    }
+
+    .hero-arrow-btn:hover {
+      background: var(--foreground);
+      color: var(--background);
+      transform: translate(3px, 3px);
+    }
+
+    .hero-arrow-btn svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    /* 4-Column Feature Grid */
+    .hero-four-col-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .hero-col-box {
+      padding: 16px 18px;
+      border-right: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted-foreground);
+    }
+
+    .hero-col-box:last-child {
+      border-right: 0;
+    }
+
+    /* Showcase Stage */
+    .hero-showcase-wrap {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card);
+      margin-bottom: 36px;
+      box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.4);
+      position: relative;
+      min-height: 200px;
+    }
+
+    .hero-showcase-strip-img {
+      width: 100%;
+      height: auto;
+      max-height: 240px;
+      object-fit: cover;
+      display: block;
+      transition: opacity 300ms ease;
+    }
+
+    /* Garment 4-photo Showcase Grid */
+    .hero-garment-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 220px;
+      width: 100%;
+    }
+
+    .garment-stage-cell {
+      position: relative;
+      overflow: hidden;
+      border-right: 1px solid var(--border);
+    }
+
+    .garment-stage-cell:last-child { border-right: 0; }
+
+    .garment-stage-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 300ms var(--ease-smooth);
+    }
+
+    .garment-stage-cell:hover .garment-stage-img {
+      transform: scale(1.05);
+    }
+
+    .garment-cell-label {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(9, 9, 11, 0.85);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 4px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* 4 Big Stats */
+    .hero-stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      padding-bottom: 60px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-stat-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-stat-number {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4.4vw, 54px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      color: var(--foreground);
+      margin-bottom: 6px;
+    }
+
+    .hero-stat-desc {
+      font-size: 13.5px;
+      color: var(--muted-foreground);
+      line-height: 1.4;
+    }
+
+    /* ==========================================================================
+       SECTION 2: CATEGORIES (DUAL TILES & GARMENTS SHOWCASE)
+       ========================================================================== */
+    .home-categories-section {
+      padding: 70px 0 80px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .home-cat-title {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5.6vw, 68px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: var(--foreground);
+      margin-bottom: 24px;
+    }
+
+    .cat-tags-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px 18px;
+      max-width: 880px;
+      margin: 0 auto 40px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--muted-foreground);
+      text-transform: uppercase;
+    }
+
+    .cat-tags-cloud span,
+    .cat-tags-cloud a {
+      white-space: nowrap;
+    }
+
+    .cat-star-tag {
+      color: var(--foreground);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color var(--duration-fast) var(--ease-standard);
+    }
+
+    .cat-star-tag:hover {
+      color: #3b82f6;
+    }
+
+    .home-cat-preview-grid {
+      display: grid;
+      grid-template-columns: 1.2fr auto 1.2fr;
+      gap: 20px;
+      align-items: center;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .cat-strip-box {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .cat-strip-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+      transition: transform 300ms var(--ease-standard);
+    }
+
+    .cat-strip-box:hover .cat-strip-img {
+      transform: scale(1.03);
+    }
+
+    .btn-see-categories {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--foreground);
+      text-decoration: underline;
+      text-underline-offset: 6px;
+      white-space: nowrap;
+      padding: 12px 20px;
+      transition: color var(--duration-fast) var(--ease-standard);
+    }
+
+    .btn-see-categories:hover {
+      color: #3b82f6;
+    }
+
+    /* ==========================================================================
+       SECTION 3: THREE FEATURE PILLARS WITH ACTUAL ICONS FROM IMAGE 3
+       ========================================================================== */
+    .pillars-section {
+      padding: 90px 0 80px;
+    }
+
+    .pillars-header {
+      max-width: 680px;
+      margin-bottom: 50px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #ea580c;
+      margin-bottom: 10px;
+    }
+
+    .section-headline {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 4.2vw, 48px);
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--foreground);
+      margin-bottom: 12px;
+    }
+
+    .section-lead {
+      font-size: 16.5px;
+      color: var(--muted-foreground);
+      line-height: 1.55;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    .pillar-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pillar-illustration {
+      height: 96px;
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .actual-pillar-icon {
+      height: 82px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .pillar-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--foreground);
+      margin-bottom: 8px;
+      letter-spacing: -0.015em;
+    }
+
+    .pillar-desc {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--muted-foreground);
+    }
+
+    /* ==========================================================================
+       SECTION 4: 6-STEP ZIG-ZAG TIMELINE (IMAGE 2)
+       ========================================================================== */
+    .timeline-section {
+      padding: 100px 0;
+      border-top: 1px solid var(--border);
+      background: var(--background);
+      text-align: center;
+    }
+
+    .timeline-header {
+      max-width: 740px;
+      margin: 0 auto 70px;
+    }
+
+    .timeline-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: #3b82f6;
+      margin-bottom: 14px;
+    }
+
+    .timeline-track-wrap {
+      position: relative;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 0;
+    }
+
+    .zigzag-svg-line {
+      position: absolute;
+      top: 50%;
+      left: 6%;
+      width: 88%;
+      height: 140px;
+      transform: translateY(-50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .timeline-nodes-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+    }
+
+    .timeline-node-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .timeline-node-card.offset-up { transform: translateY(-40px); }
+    .timeline-node-card.offset-down { transform: translateY(40px); }
+
+    .node-circle-num {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #0047ff;
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 6px var(--background), 0 8px 24px rgba(0, 71, 255, 0.4);
+      margin-bottom: 18px;
+    }
+
+    .node-step-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--foreground);
+      margin-bottom: 6px;
+    }
+
+    .node-step-desc {
+      font-size: 12.5px;
+      color: var(--muted-foreground);
+      line-height: 1.45;
+      max-width: 18ch;
+    }
+
+    /* ==========================================================================
+       SECTION 5: MARKET REVIEWS MARQUEE
+       ========================================================================== */
+    .reviews-section {
+      padding: 90px 0;
+      border-top: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .reviews-header {
+      max-width: 600px;
+      margin-bottom: 40px;
+    }
+
+    .review-track-row {
+      display: flex;
+      width: max-content;
+      margin-bottom: 16px;
+      animation: reviewSlide 44s linear infinite;
+    }
+
+    .review-track-row.reverse { animation-direction: reverse; }
+
+    @keyframes reviewSlide {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .review-card {
+      width: 380px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      margin-right: 18px;
+      flex-shrink: 0;
+    }
+
+    .review-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .review-dealer-name {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--foreground);
+    }
+
+    .review-dealer-location {
+      font-size: 12px;
+      color: var(--muted-foreground);
+      font-family: var(--font-mono);
+    }
+
+    .review-text {
+      font-size: 13.5px;
+      color: var(--muted-foreground);
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       SECTION 6: COMMONLY ASKED QUESTIONS (IMAGE 5)
+       ========================================================================== */
+    .faqs-section {
+      padding: 100px 0 90px;
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .faq-orange-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #ea580c;
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .faqs-list-box {
+      max-width: 860px;
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-accordion-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-question-btn {
+      width: 100%;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: none;
+      border: 0;
+      color: var(--foreground);
+      font-size: 16px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .faq-chevron {
+      width: 20px;
+      height: 20px;
+      color: var(--muted-foreground);
+      transition: transform var(--duration-fast) var(--ease-standard);
+      flex-shrink: 0;
+    }
+
+    .faq-accordion-item.is-open .faq-chevron { transform: rotate(180deg); }
+
+    .faq-answer-panel {
+      padding: 0 24px 22px;
+      font-size: 14.5px;
+      color: var(--muted-foreground);
+      line-height: 1.6;
+      display: none;
+    }
+
+    .faq-accordion-item.is-open .faq-answer-panel { display: block; }
+
+    /* ==========================================================================
+       SECTION 7: AI RESEARCH STRIP (OFFICIAL OPENAI & CLAUDE SVGS + B2B PROMPTS)
+       ========================================================================== */
+    .ai-strip-section {
+      padding: 48px 0;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      background: var(--background);
+    }
+
+    .ai-strip-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 15px;
+      color: var(--muted-foreground);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .ai-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--foreground);
+      text-decoration: underline;
+      text-underline-offset: 5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--card);
+      transition: all var(--duration-fast) var(--ease-standard);
+    }
+
+    .ai-pill-link:hover {
+      color: #3b82f6;
+      border-color: rgba(59, 130, 246, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .ai-official-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       SECTION 8: GRAND ACCENT CARD FOOTER (UPPER PART SHARP, DOWN SIDE CURVED)
+       ========================================================================== */
+    .grand-footer-section {
+      padding-top: 50px;
+      padding-bottom: 44px !important;
+      margin-bottom: 0 !important;
+    }
+
+    .grand-footer-card {
+      position: relative;
+      background: #0d0d10;
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      border-top-left-radius: 0 !important;
+      border-top-right-radius: 0 !important;
+      border-bottom-left-radius: 32px !important;
+      border-bottom-right-radius: 32px !important;
+      padding: 64px 54px 38px;
+      overflow: visible;
+      margin-bottom: 0 !important;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    /* White Gloomy Shiny Mascot Wrap (Image 2 M-Lobe Shape) */
+    .peeking-mascot-wrap {
+      position: absolute;
+      top: -76px;
+      right: 74px;
+      width: 104px;
+      height: 82px;
+      z-index: 20;
+      pointer-events: none;
+      filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.38)) drop-shadow(0 8px 24px rgba(0, 0, 0, 0.45));
+    }
+
+    .mascot-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .slow-mascot-pupil {
+      transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    .footer-top-row {
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+
+    .footer-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted-foreground);
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      margin-bottom: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      max-width: 100%;
+      text-wrap: balance;
+      line-height: 1.4;
+    }
+
+    .footer-status-live-dot {
+      width: 6px;
+      height: 6px;
+      background: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+      animation: pulse-dot 2s infinite ease-in-out;
+    }
+
+    .footer-heading-huge {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 5vw, 62px);
+      line-height: 1.05;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    .footer-sub-lead {
+      font-size: 16px;
+      font-weight: 450;
+      color: var(--muted-foreground);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .footer-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-footer-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: #09090b;
+      font-size: 14px;
+      font-weight: 600;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: var(--radius-full);
+      text-decoration: none;
+      transition: transform var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard);
+    }
+
+    .btn-footer-cta:hover {
+      background: #f4f4f5;
+      transform: scale(1.02);
+    }
+
+    .btn-footer-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 500;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: var(--radius-full);
+      text-decoration: none;
+      transition: border-color var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard);
+    }
+
+    .btn-footer-secondary:hover {
+      border-color: rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .footer-hub-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 36px;
+    }
+
+    .hub-pill-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .hub-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted-foreground);
+    }
+
+    .hub-val {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--foreground);
+    }
+
+    .footer-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+
+    .footer-col-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+      color: var(--muted-foreground);
+    }
+
+    .footer-col-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-col-links a {
+      color: #a1a1aa;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 450;
+      transition: color var(--duration-fast) var(--ease-standard);
+    }
+
+    .footer-col-links a:hover {
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .giant-footer-wordmark {
+      font-family: var(--font-display);
+      font-size: clamp(52px, 15vw, 190px);
+      line-height: 0.88;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      text-align: center;
+      color: #ffffff;
+      user-select: none;
+      margin-bottom: 24px;
+      white-space: nowrap;
+      overflow: hidden;
+      width: 100%;
+      text-transform: uppercase;
+    }
+
+    .footer-bottom-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 450;
+      color: #71717a;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom-bar div {
+      text-wrap: pretty;
+    }
+
+    .hero-toggle-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-block;
+      opacity: 0.7;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE ADAPTATIONS & ANTI-ORPHAN TYPOGRAPHY FOR ALL SCREENS
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .timeline-nodes-grid { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+      .timeline-node-card.offset-up, .timeline-node-card.offset-down { transform: none; }
+      .zigzag-svg-line { display: none; }
+      .footer-hub-strip { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    }
+
+    @media (max-width: 840px) {
+      .hero-title-row { align-items: center; }
+      .hero-arrow-btn { width: 50px; height: 50px; }
+      .hero-arrow-btn svg { width: 22px; height: 22px; }
+      .hero-four-col-grid { grid-template-columns: 1fr 1fr; }
+      .hero-col-box:nth-child(2) { border-right: 0; }
+      .hero-stats-row { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .home-cat-preview-grid { grid-template-columns: 1fr; }
+      .hero-garment-grid { grid-template-columns: repeat(2, 1fr); height: auto; }
+      .garment-stage-cell { height: 140px; }
+      .pillars-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-nav-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .grand-footer-card { padding: 44px 24px 28px; }
+      .peeking-mascot-wrap { right: 28px; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 560px) {
+      .hero-cat-selector {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+      }
+      .hero-cat-toggle-btn {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        padding: 9px 14px;
+        white-space: nowrap;
+      }
+      .hero-huge-word {
+        font-size: clamp(30px, 8.5vw, 54px);
+        line-height: 1;
+      }
+      .hero-four-col-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-col-box {
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+        padding: 14px 16px;
+      }
+      .hero-col-box:last-child {
+        border-bottom: 0;
+      }
+      .hero-stats-row {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding-bottom: 36px;
+      }
+      .hero-garment-grid {
+        grid-template-columns: 1fr;
+      }
+      .timeline-nodes-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .footer-hub-strip {
+        grid-template-columns: 1fr;
+        padding: 14px 16px;
+      }
+      .footer-nav-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .footer-cta-group {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-footer-cta, .btn-footer-secondary {
+        width: 100%;
+        justify-content: center;
+      }
+      .footer-bottom-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .giant-footer-wordmark {
+        font-size: clamp(44px, 18vw, 84px);
+        margin-bottom: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CUSTOM CURSOR (DOT + SPRING RING + LABEL DISC) -->
+  <div class="fd-cursor-wrap" id="customCursorWrap" aria-hidden="true">
+    <div class="fd-cursor-dot" id="cursorDot"></div>
+    <div class="fd-cursor-ring" id="cursorRing">
+      <span class="fd-cursor-label" id="cursorLabel">VIEW</span>
+    </div>
+  </div>
+
+  <!-- MINIMALIST FULL-WIDTH STICKY HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <div class="site-header-inner">
+        
+        <a href="/" class="brand-link" data-cursor="Home">DROP B2B</a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="/inventory" class="nav-link" data-cursor="Catalog">Catalog</a>
+          <a href="#process" class="nav-link" data-cursor="Process">Process</a>
+          <a href="#reviews" class="nav-link" data-cursor="Reviews">Reviews</a>
+          <a href="#faqs" class="nav-link" data-cursor="FAQs">FAQs</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Theme" aria-label="Toggle Theme" data-cursor="Theme">
+            <svg id="sunIcon" width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42m12.72-12.72l1.42-1.42"/></svg>
+            <svg id="moonIcon" width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+
+          <a href="/manifest" class="header-manifest-btn" data-cursor="Manifest">
+            <span>PO Manifest</span>
+            <span class="manifest-count-tag" id="navManifestCount">0</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: HERO (TILES & GARMENTS DUAL AESTHETIC SHOWCASE) -->
+  <section class="hero-classic-section">
+    <div class="container">
+      
+      <!-- Interactive Category Switcher (Tiles vs Garments) -->
+      <div class="hero-cat-selector reveal-on-scroll">
+        <button class="hero-cat-toggle-btn active" id="btnHeroTiles" onclick="selectHeroMode('tiles')" data-cursor="Tiles">
+          <span class="hero-toggle-dot"></span>
+          <span>Ceramic & Vitrified Tiles</span>
+        </button>
+        <button class="hero-cat-toggle-btn" id="btnHeroGarments" onclick="selectHeroMode('garments')" data-cursor="Garments">
+          <span class="hero-toggle-dot"></span>
+          <span>Combed Cotton & Garments</span>
+        </button>
+      </div>
+
+      <!-- Mega Headline Row with Arrow -->
+      <div class="hero-title-row reveal-on-scroll stagger-1">
+        <h1 class="hero-huge-word" id="heroMegaWord">CERAMIC TILE</h1>
+        <a href="/inventory" class="hero-arrow-btn" aria-label="Explore Catalog" data-cursor="Open" id="heroArrowLink">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M7 7l10 10M17 7v10H7"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- 4-Column Feature Grid (Dynamic per selected category) -->
+      <div class="hero-four-col-grid reveal-on-scroll stagger-2" id="heroFourColGrid">
+        <div class="hero-col-box" id="colBox1">
+          One of the most versatile materials offering endless commercial scale.
+        </div>
+        <div class="hero-col-box" id="colBox2">
+          Certified vitrified porcelain directly from the Morbi cluster.
+        </div>
+        <div class="hero-col-box" id="colBox3">
+          Anti-skid bathroom matte and exterior elevation stone cladding.
+        </div>
+        <div class="hero-col-box" id="colBox4">
+          A range of shapes, colors, finishes and styles that satisfy any trade spec.
+        </div>
+      </div>
+
+      <!-- Horizontal Visual Showcase (Tiles Strip or Garments Grid) -->
+      <div class="hero-showcase-wrap reveal-on-scroll stagger-3" id="heroShowcaseStage" data-cursor="Zoom">
+        <!-- Default: Authentic Tiles Strip from Image 1 -->
+        <img src="/assets/tile-showcase-strip.jpg" alt="Ceramic Tile Swatches" class="hero-showcase-strip-img" id="heroTileImg">
+        
+        <!-- Garments Visual Grid (Toggled dynamically) -->
+        <div class="hero-garment-grid" id="heroGarmentGrid" style="display:none;">
+          <div class="garment-stage-cell">
+            <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=600&q=80" alt="220 GSM Cotton Tees" class="garment-stage-img">
+            <span class="garment-cell-label">220 GSM Bio-Washed Tees</span>
+          </div>
+          <div class="garment-stage-cell">
+            <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=80" alt="380 GSM French Terry Hoodies" class="garment-stage-img">
+            <span class="garment-cell-label">380 GSM Terry Hoodies</span>
+          </div>
+          <div class="garment-stage-cell">
+            <img src="https://images.unsplash.com/photo-1542272604-780c96856592?auto=format&fit=crop&w=600&q=80" alt="13.5oz Raw Indigo Denim" class="garment-stage-img">
+            <span class="garment-cell-label">13.5oz Selvedge Denim</span>
+          </div>
+          <div class="garment-stage-cell">
+            <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=600&q=80" alt="Pure French Flax Linen" class="garment-stage-img">
+            <span class="garment-cell-label">Pure French Flax Linen</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Big Stats (Dynamic per selected category) -->
+      <div class="hero-stats-row reveal-on-scroll stagger-4" id="heroStatsRow">
+        <div class="hero-stat-col">
+          <div class="hero-stat-number" id="statNum1">15+</div>
+          <div class="hero-stat-desc" id="statDesc1">Years on the building materials market</div>
+        </div>
+        <div class="hero-stat-col">
+          <div class="hero-stat-number" id="statNum2">70K+</div>
+          <div class="hero-stat-desc" id="statDesc2">Satisfied trade customers</div>
+        </div>
+        <div class="hero-stat-col">
+          <div class="hero-stat-number" id="statNum3">100+</div>
+          <div class="hero-stat-desc" id="statDesc3">Direct factory partner lines</div>
+        </div>
+        <div class="hero-stat-col">
+          <div class="hero-stat-number" id="statNum4">20+</div>
+          <div class="hero-stat-desc" id="statDesc4">Regional dispatch corridors</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 2: CATEGORIES (DUAL SHOWCASE MATCHING USER REFERENCE IMAGE 1) -->
+  <section class="home-categories-section">
+    <div class="container">
+      <h2 class="home-cat-title reveal-on-scroll">CATEGORIES</h2>
+      
+      <!-- Combined Tags Cloud with Garments & Tiles -->
+      <div class="cat-tags-cloud reveal-on-scroll stagger-1">
+        <span>YARD</span>
+        <span>•</span>
+        <span>LEDGER</span>
+        <span>•</span>
+        <span>CLEARANCE</span>
+        <span>•</span>
+        <a href="/inventory?cat=tiles" class="cat-star-tag" data-cursor="Tiles">✦ MOSAIC ✦</a>
+        <span>•</span>
+        <a href="/inventory?cat=garments" class="cat-star-tag" data-cursor="Garments">✦ 220 GSM TEES ✦</a>
+        <span>•</span>
+        <a href="/inventory?cat=tiles" class="cat-star-tag" data-cursor="Tiles">✦ SUBWAY ✦</a>
+        <span>•</span>
+        <a href="/inventory?cat=garments" class="cat-star-tag" data-cursor="Garments">✦ 380 GSM HOODIES ✦</a>
+        <span>•</span>
+        <a href="/inventory?cat=tiles" class="cat-star-tag" data-cursor="Tiles">✦ MARBLE ✦</a>
+        <span>•</span>
+        <a href="/inventory?cat=garments" class="cat-star-tag" data-cursor="Garments">✦ RAW DENIM ✦</a>
+        <span>•</span>
+        <a href="/inventory?cat=tiles" class="cat-star-tag" data-cursor="Tiles">✦ WOOD-LOOK ✦</a>
+        <span>•</span>
+        <a href="/inventory?cat=garments" class="cat-star-tag" data-cursor="Garments">✦ FRENCH LINEN ✦</a>
+        <span>•</span>
+        <a href="/inventory?cat=garments" class="cat-star-tag" data-cursor="Garments">✦ FLEECE JOGGERS ✦</a>
+        <span>•</span>
+        <span>STONE-LOOK</span>
+      </div>
+
+      <!-- Category Preview Cards + "SEE ALL CATEGORIES" link (Matching Image 1) -->
+      <div class="home-cat-preview-grid reveal-on-scroll stagger-2">
+        <div class="cat-strip-box" data-cursor="Tiles">
+          <img src="/assets/cat-strip-1.jpg" alt="Tile Textures" class="cat-strip-img">
+        </div>
+
+        <a href="/inventory" class="btn-see-categories" data-cursor="Open">
+          <span>SEE ALL CATEGORIES</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M7 7l10 10M17 7v10H7"/>
+          </svg>
+        </a>
+
+        <div class="cat-strip-box" data-cursor="Ceramics">
+          <img src="/assets/cat-strip-2.jpg" alt="Ceramic Textures" class="cat-strip-img">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 3: THREE FEATURE PILLARS (WITH ACTUAL ICONS FROM IMAGE 3) -->
+  <section class="pillars-section">
+    <div class="container">
+      <div class="pillars-header reveal-on-scroll">
+        <div class="section-eyebrow">Less digging. More understanding.</div>
+        <h2 class="section-headline">The useful bits. Without the noise.</h2>
+        <p class="section-lead">A few good answers are worth more than a hundred charts.</p>
+      </div>
+
+      <div class="pillars-grid">
+        <!-- Pillar 1 with ACTUAL ICON FROM IMAGE 3 -->
+        <div class="pillar-card reveal-on-scroll stagger-1">
+          <div class="pillar-illustration">
+            <img src="/assets/pillar-icon-1.png" alt="Mill pricing" class="actual-pillar-icon" data-cursor="Pricing">
+          </div>
+          <h3 class="pillar-title">Mill pricing, locked direct.</h3>
+          <p class="pillar-desc">Morbi vitrified slabs and Tirupur combed cotton at verified ex-factory rates without unverified broker spreads.</p>
+        </div>
+
+        <!-- Pillar 2 with ACTUAL ICON FROM IMAGE 3 -->
+        <div class="pillar-card reveal-on-scroll stagger-2">
+          <div class="pillar-illustration">
+            <img src="/assets/pillar-icon-2.png" alt="Buffer hub" class="actual-pillar-icon" data-cursor="Hub">
+          </div>
+          <h3 class="pillar-title">Kolkata Dankuni buffer hub.</h3>
+          <p class="pillar-desc">Maintain zero stockout panic. 48-hour container cross-docking delivers directly to your West Bengal godown.</p>
+        </div>
+
+        <!-- Pillar 3 with ACTUAL ICON FROM IMAGE 3 -->
+        <div class="pillar-card reveal-on-scroll stagger-3">
+          <div class="pillar-illustration">
+            <img src="/assets/pillar-icon-3.png" alt="Clean GST input invoices" class="actual-pillar-icon" data-cursor="Tax">
+          </div>
+          <h3 class="pillar-title">Clean GST input invoices.</h3>
+          <p class="pillar-desc">HSN 6907 and HSN 6205 tax invoices generated with verifiable E-way bills for clean corporate accounting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: 6-STEP ZIG-ZAG TIMELINE (IMAGE 2) -->
+  <section class="timeline-section" id="process">
+    <div class="container">
+      <div class="timeline-header reveal-on-scroll">
+        <div class="timeline-eyebrow">How it works</div>
+        <h2 class="section-headline">From indent to godown delivery in six steps.</h2>
+        <p class="section-lead">No complex broker chains to untangle. Direct procurement mapped from factory gate to your warehouse doors.</p>
+      </div>
+
+      <div class="timeline-track-wrap reveal-on-scroll stagger-1">
+        <svg class="zigzag-svg-line" viewBox="0 0 1000 120" fill="none">
+          <path d="M 80,20 L 250,90 L 420,20 L 590,90 L 760,20 L 920,90" stroke="rgba(59, 130, 246, 0.4)" stroke-width="2.5" stroke-dasharray="6 6"/>
+        </svg>
+
+        <div class="timeline-nodes-grid">
+          <div class="timeline-node-card offset-up" data-cursor="Step 1">
+            <div class="node-circle-num">1</div>
+            <div class="node-step-title">Indent Line</div>
+            <div class="node-step-desc">Select palletized tiles or garment lots from active dock inventory.</div>
+          </div>
+
+          <div class="timeline-node-card offset-down" data-cursor="Step 2">
+            <div class="node-circle-num">2</div>
+            <div class="node-step-title">Lock Tier</div>
+            <div class="node-step-desc">Direct volume quote calculated by tonnage with zero middleman spread.</div>
+          </div>
+
+          <div class="timeline-node-card offset-up" data-cursor="Step 3">
+            <div class="node-circle-num">3</div>
+            <div class="node-step-title">HSN Billing</div>
+            <div class="node-step-desc">Automated E-way proforma with verified HSN 6907 or 6205 tax codes.</div>
+          </div>
+
+          <div class="timeline-node-card offset-down" data-cursor="Step 4">
+            <div class="node-circle-num">4</div>
+            <div class="node-step-title">Factory Seal</div>
+            <div class="node-step-desc">Container strapped and tamper-sealed at Morbi or Tirupur mill docks.</div>
+          </div>
+
+          <div class="timeline-node-card offset-up" data-cursor="Step 5">
+            <div class="node-circle-num">5</div>
+            <div class="node-step-title">Freight Track</div>
+            <div class="node-step-desc">GPS-monitored rail and road transport straight into Dankuni Depot.</div>
+          </div>
+
+          <div class="timeline-node-card offset-down" data-cursor="Step 6">
+            <div class="node-circle-num">6</div>
+            <div class="node-step-title">Godown Unload</div>
+            <div class="node-step-desc">Cross-docked into your warehouse with zero transit damage liability.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: AUTHENTIC TRADE REVIEWS MARQUEE -->
+  <section class="reviews-section" id="reviews">
+    <div class="container">
+      <div class="reviews-header reveal-on-scroll">
+        <div class="section-eyebrow">Market feedback. Direct from the trade.</div>
+        <h2 class="section-headline">Verified distributor reviews.</h2>
+      </div>
+    </div>
+
+    <div class="review-track-row">
+      <div class="review-card" data-cursor="Read">
+        <div class="review-meta">
+          <span class="review-dealer-name">Subhash Chatterjee</span>
+          <span class="review-dealer-location">Salt Lake, Kolkata</span>
+        </div>
+        <p class="review-text">"3 truckloads of bathroom tiles received at Dankuni warehouse. Zero breakage in transit, proper wooden crate packing done boss."</p>
+      </div>
+      <div class="review-card" data-cursor="Read">
+        <div class="review-meta">
+          <span class="review-dealer-name">Vikram Shah</span>
+          <span class="review-dealer-location">Surat Hub</span>
+        </div>
+        <p class="review-text">"Net 30 terms cleared without any hassle once GST was verified. Heavyweight 380 GSM hoodies quality is top notch yaar."</p>
+      </div>
+      <div class="review-card" data-cursor="Read">
+        <div class="review-meta">
+          <span class="review-dealer-name">Rajesh Agarwal</span>
+          <span class="review-dealer-location">Burrabazar, Kolkata</span>
+        </div>
+        <p class="review-text">"Rates are strictly factory wholesale. Elevation tiles quality is solid, client approved immediately on site inspection."</p>
+      </div>
+      <div class="review-card" data-cursor="Read">
+        <div class="review-meta">
+          <span class="review-dealer-name">Karthik Iyer</span>
+          <span class="review-dealer-location">Coromandel Apparels</span>
+        </div>
+        <p class="review-text">"220 GSM combed cotton t-shirts arrived in Tirupur master bales. Dyeing and stitching finish are proper export grade."</p>
+      </div>
+      <!-- Duplicate for seamless loop -->
+      <div class="review-card" data-cursor="Read">
+        <div class="review-meta">
+          <span class="review-dealer-name">Subhash Chatterjee</span>
+          <span class="review-dealer-location">Salt Lake, Kolkata</span>
+        </div>
+        <p class="review-text">"3 truckloads of bathroom tiles received at Dankuni warehouse. Zero breakage in transit, proper wooden crate packing done boss."</p>
+      </div>
+      <div class="review-card" data-cursor="Read">
+        <div class="review-meta">
+          <span class="review-dealer-name">Vikram Shah</span>
+          <span class="review-dealer-location">Surat Hub</span>
+        </div>
+        <p class="review-text">"Net 30 terms cleared without any hassle once GST was verified. Heavyweight 380 GSM hoodies quality is top notch yaar."</p>
+      </div>
+    </div>
+
+    <div class="review-track-row reverse">
+      <div class="review-card" data-cursor="Read">
+        <div class="review-meta">
+          <span class="review-dealer-name">Anirban Mukherjee</span>
+          <span class="review-dealer-location">Mukherjee Builders, Howrah</span>
+        </div>
+        <p class="review-text">"Best part is no portal login headache. Compiled manifest on mobile, sales desk confirmed full pallet freight in 2 mins on WhatsApp."</p>
+      </div>
+      <div class="review-card" data-cursor="Read">
+        <div class="review-meta">
+          <span class="review-dealer-name">Manish Patel</span>
+          <span class="review-dealer-location">Morbi Slabs, Ahmedabad</span>
+        </div>
+        <p class="review-text">"Water absorption under 0.05% verified in lab test. Swimming pool mosaic tiles color consistency is 100% matched."</p>
+      </div>
+      <div class="review-card" data-cursor="Read">
+        <div class="review-meta">
+          <span class="review-dealer-name">Gurpreet Singh</span>
+          <span class="review-dealer-location">Ludhiana Garments</span>
+        </div>
+        <p class="review-text">"Linen casual shirts fabric is genuinely French flax. Finished consignment reached Ludhiana 1 day ahead of schedule."</p>
+      </div>
+      <div class="review-card" data-cursor="Read">
+        <div class="review-meta">
+          <span class="review-dealer-name">Debashis Roy</span>
+          <span class="review-dealer-location">Commercial Corp, Siliguri</span>
+        </div>
+        <p class="review-text">"Direct transit to North Bengal corridor cleared smoothly. HSN billing with GST input credit accepted by our CA."</p>
+      </div>
+      <!-- Duplicate for seamless loop -->
+      <div class="review-card" data-cursor="Read">
+        <div class="review-meta">
+          <span class="review-dealer-name">Anirban Mukherjee</span>
+          <span class="review-dealer-location">Mukherjee Builders, Howrah</span>
+        </div>
+        <p class="review-text">"Best part is no portal login headache. Compiled manifest on mobile, sales desk confirmed full pallet freight in 2 mins on WhatsApp."</p>
+      </div>
+      <div class="review-card" data-cursor="Read">
+        <div class="review-meta">
+          <span class="review-dealer-name">Manish Patel</span>
+          <span class="review-dealer-location">Morbi Slabs, Ahmedabad</span>
+        </div>
+        <p class="review-text">"Water absorption under 0.05% verified in lab test. Swimming pool mosaic tiles color consistency is 100% matched."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: COMMONLY ASKED QUESTIONS (IMAGE 5) -->
+  <section class="faqs-section" id="faqs">
+    <div class="container">
+      <div class="faq-title-wrap reveal-on-scroll">
+        <h2 class="section-headline" style="margin-bottom:0;">Commonly</h2>
+        <span class="faq-orange-badge">?</span>
+      </div>
+      <h2 class="section-headline reveal-on-scroll stagger-1">Asked Questions</h2>
+      <p class="section-lead reveal-on-scroll stagger-2">Direct answers regarding wholesale minimums, freight guarantees, and Dankuni depot dispatches.</p>
+
+      <div class="faqs-list-box reveal-on-scroll stagger-3">
+        <div class="faq-accordion-item is-open">
+          <button class="faq-question-btn" onclick="toggleFaq(this)" data-cursor="Open">
+            <span>What are the minimum order quantities (MOQ) for tiles and garments?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer-panel">
+            Tile consignments require a minimum of 24 to 48 boxes depending on SKU dimensions (approximately 350 to 500 sq.ft) packed in reinforced wooden pallets. Combed cotton apparel requires a minimum of 40 to 100 pieces per lot (2 bundled master packs).
+          </div>
+        </div>
+
+        <div class="faq-accordion-item">
+          <button class="faq-question-btn" onclick="toggleFaq(this)" data-cursor="Open">
+            <span>How is transit breakage handled for ceramic and vitrified tiles?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer-panel">
+            All tiles are strapped in export-grade reinforced wooden crates with corner guards. In the rare event of transit damage during Kolkata Dankuni unloading, our logistics team signs off on the spot and credits the damaged crates on your GST proforma invoice.
+          </div>
+        </div>
+
+        <div class="faq-accordion-item">
+          <button class="faq-question-btn" onclick="toggleFaq(this)" data-cursor="Open">
+            <span>Can we request physical swatch cards and sample tiles before container dispatch?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer-panel">
+            Yes. Physical tile sample tiles (cut to 150×150mm) and fabric swatch binders (220 GSM combed cotton, 380 GSM Terry, and French flax linen) ship by courier from our Dankuni depot within 24 hours of your trade desk inquiry.
+          </div>
+        </div>
+
+        <div class="faq-accordion-item">
+          <button class="faq-question-btn" onclick="toggleFaq(this)" data-cursor="Open">
+            <span>How are GST input tax credits and E-way bills processed?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer-panel">
+            Every shipment includes an e-way bill and official tax invoice with certified HSN codes: HSN 6907 for vitrified porcelain tiles (18% GST) and HSN 6205 for garments (5% GST), ensuring seamless input tax credit filing for your corporate accounting.
+          </div>
+        </div>
+
+        <div class="faq-accordion-item">
+          <button class="faq-question-btn" onclick="toggleFaq(this)" data-cursor="Open">
+            <span>What payment terms and dispatch turnaround times apply for Eastern India?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer-panel">
+            Standard dispatches from Dankuni buffer stock reach godowns in Kolkata, Howrah, Hooghly, and North 24 Parganas within 24 to 48 hours. Verified GST registered dealers can access revolving Net 30 billing terms upon trade audit.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: AI RESEARCH STRIP (OFFICIAL OPENAI & CLAUDE ICONS + EXPANDED PROMPTS) -->
+  <section class="ai-strip-section">
+    <div class="container">
+      <div class="ai-strip-inner reveal-on-scroll">
+        <span>Still researching?</span>
+        
+        <!-- Official OpenAI ChatGPT Link -->
+        <a href="https://chatgpt.com/?q=Explain+B2B+wholesale+procurement+of+vitrified+tiles+from+Morbi+and+combed+cotton+garments+from+Tirupur+delivered+to+Kolkata+with+GST+HSN+6907+and+6205" target="_blank" rel="noopener noreferrer" class="ai-pill-link" data-cursor="Ask AI">
+          <svg class="ai-official-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1683a.071.071 0 0 1 .038.052v5.5826a4.5045 4.5045 0 0 1-4.4945 4.4947zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1683a.0757.0757 0 0 1-.071 0l-4.8303-2.7866A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.6669zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1635a.0804.0804 0 0 1-.038-.0567V6.0748a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.4598a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/>
+          </svg>
+          <span>Ask ChatGPT ↗</span>
+        </a>
+
+        <span>or</span>
+
+        <!-- Official Anthropic Claude Link -->
+        <a href="https://claude.ai/new?q=What+are+the+standard+trade+margins+and+breakage+guarantees+for+wholesale+tile+containers+and+apparel+lots+in+India%3F" target="_blank" rel="noopener noreferrer" class="ai-pill-link" data-cursor="Ask AI">
+          <svg class="ai-official-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.304 3.541h-3.67l5.293 16.918h3.67zm-6.938 0H6.696L1.403 20.459h3.67l1.096-3.507h4.864zm-1.11 10.364H7.218l2.038-6.52 2.038 6.52zm8.563-10.364l-4.102 13.107 1.096 3.811 5.378-16.918z"/>
+          </svg>
+          <span>Ask Claude ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: GRAND ACCENT CARD FOOTER (UPPER PART SHARP, DOWN SIDE CURVED) -->
+  <footer class="grand-footer-section" id="footer">
+    <div class="container">
+      <div class="grand-footer-card">
+        
+        <!-- White Gloomy Shiny Mascot with Slow Gliding Pupils (Exact Image 2 Silhouette) -->
+        <div class="peeking-mascot-wrap">
+          <svg class="mascot-svg" viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Pearl White Gloomy Shiny Body Gradient -->
+              <linearGradient id="gloomyShinyBody" x1="60" y1="0" x2="60" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="25%" stop-color="#f8fafc"/>
+                <stop offset="68%" stop-color="#e2e8f0"/>
+                <stop offset="100%" stop-color="#94a3b8"/>
+              </linearGradient>
+
+              <!-- Radial Specular Gloss on Ear Peaks -->
+              <radialGradient id="gloomyGlowL" cx="32" cy="18" r="26" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+              </radialGradient>
+
+              <!-- Rim Stroke Gradient -->
+              <linearGradient id="mascotRimStroke" x1="30" y1="0" x2="90" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="100%" stop-color="#94a3b8"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Mascot Main Body (Two-Eared / M-Lobe Shape from Image 2) -->
+            <path d="M 14,96 C 12,68 15,34 30,12 C 41,-1 54,4 60,38 C 65,18 76,12 90,16 C 103,20 108,40 106,68 C 105,80 104,90 102,96 Z"
+                  fill="url(#gloomyShinyBody)"
+                  stroke="url(#mascotRimStroke)"
+                  stroke-width="1.2"/>
+
+            <!-- Glossy Specular Highlights on Lobes -->
+            <ellipse cx="32" cy="18" rx="12" ry="6" transform="rotate(-15 32 18)" fill="url(#gloomyGlowL)"/>
+            <ellipse cx="88" cy="24" rx="10" ry="5" transform="rotate(12 88 24)" fill="#ffffff" opacity="0.6"/>
+
+            <!-- Left Eye Socket -->
+            <g transform="translate(42, 74)">
+              <circle cx="0" cy="0" r="13" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+              <!-- Pupil with slow transition -->
+              <g id="mascotPupilLeft" class="slow-mascot-pupil">
+                <circle cx="0" cy="0" r="6.5" fill="#09090b"/>
+                <circle cx="-2" cy="-2" r="2" fill="#ffffff"/>
+              </g>
+            </g>
+
+            <!-- Right Eye Socket -->
+            <g transform="translate(74, 74)">
+              <circle cx="0" cy="0" r="13" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+              <!-- Pupil with slow transition -->
+              <g id="mascotPupilRight" class="slow-mascot-pupil">
+                <circle cx="0" cy="0" r="6.5" fill="#09090b"/>
+                <circle cx="-2" cy="-2" r="2" fill="#ffffff"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="footer-top-row">
+          <div class="footer-status-pill">
+            <span class="footer-status-live-dot"></span>
+            <span>Dankuni Terminal Active · Next Morbi Dispatch 04:00 AM · FTL Freight</span>
+          </div>
+          <h2 class="footer-heading-huge">Your wholesale corridor starts here.</h2>
+          <p class="footer-sub-lead">Factory-direct containers. 48-hour Dankuni dispatch to West Bengal and Eastern India godowns.</p>
+          <div class="footer-cta-group">
+            <a href="/inventory" class="btn-footer-cta" data-cursor="Catalog">
+              <span>Browse Catalog</span>
+              <span>→</span>
+            </a>
+            <a href="/manifest" class="btn-footer-secondary" data-cursor="Manifest">
+              <span>Fast PO Manifest</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Logistics Hub & Compliance Strip -->
+        <div class="footer-hub-strip">
+          <div class="hub-pill-item">
+            <span class="hub-label">Dankuni Central Depot</span>
+            <span class="hub-val">DKAE Railhead, Hooghly · Ready Buffer</span>
+          </div>
+          <div class="hub-pill-item">
+            <span class="hub-label">Morbi Ceramic Hub</span>
+            <span class="hub-val">68h FTL Direct · 0% Transit Loss</span>
+          </div>
+          <div class="hub-pill-item">
+            <span class="hub-label">Tirupur Apparel Line</span>
+            <span class="hub-val">220 GSM Bio-Washed · Combed Cotton</span>
+          </div>
+          <div class="hub-pill-item">
+            <span class="hub-label">Corporate Invoicing</span>
+            <span class="hub-val">GSTIN: 19AAACD4929Q1Z8 · Clean ITC</span>
+          </div>
+        </div>
+
+        <div class="footer-nav-grid">
+          <div>
+            <div class="footer-col-title">Directory</div>
+            <ul class="footer-col-links">
+              <li><a href="/inventory?cat=tiles" data-cursor="Tiles">Vitrified Slabs</a></li>
+              <li><a href="/inventory?cat=tiles" data-cursor="Tiles">Bathroom Tiles</a></li>
+              <li><a href="/inventory?cat=garments" data-cursor="Garments">Combed Cotton Tees</a></li>
+              <li><a href="/inventory?cat=garments" data-cursor="Garments">French Terry Hoodies</a></li>
+              <li><a href="/inventory?cat=garments" data-cursor="Garments">13.5oz Raw Denim</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-col-title">Freight Hubs</div>
+            <ul class="footer-col-links">
+              <li><a href="javascript:void(0)" data-cursor="Hub">Kolkata (Dankuni Park)</a></li>
+              <li><a href="javascript:void(0)" data-cursor="Hub">Morbi Ceramics (GJ)</a></li>
+              <li><a href="javascript:void(0)" data-cursor="Hub">Tirupur Apparel (TN)</a></li>
+              <li><a href="javascript:void(0)" data-cursor="Hub">Surat Textile Corridor</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-col-title">Compliance</div>
+            <ul class="footer-col-links">
+              <li><a href="javascript:void(0)" data-cursor="Audit">HSN 6907 Audits (18% GST)</a></li>
+              <li><a href="javascript:void(0)" data-cursor="Audit">HSN 6205 E-way Bills (5% GST)</a></li>
+              <li><a href="javascript:void(0)" data-cursor="Credit">Net 30 Revolving Credit</a></li>
+              <li><a href="javascript:void(0)" data-cursor="Warranty">Breakage Guarantee Signoff</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-col-title">Trade Desk</div>
+            <ul class="footer-col-links">
+              <li><a href="/manifest" data-cursor="PO">Generate PO Manifest</a></li>
+              <li><a href="https://wa.me/?text=Hello+Kolkata+Wholesale+Desk" target="_blank" data-cursor="Chat">WhatsApp Desk (< 90s)</a></li>
+              <li><a href="mailto:orders@dropb2b.in" data-cursor="Email">orders@dropb2b.in</a></li>
+              <li><a href="tel:+913326590180" data-cursor="Call">+91 33 2659 0180</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Giant Full-Width Wordmark Watermark -->
+        <div class="giant-footer-wordmark">DROP</div>
+
+        <div class="footer-bottom-bar">
+          <div>© 2026 DROP B2B Distribution. Kolkata Dankuni Central Depot (DKAE Railhead).</div>
+          <div>GSTIN: 19AAACD4929Q1Z8 · Minimalist Wholesale Architecture · Zero Broker Overhead</div>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       SCRIPTS: CURSOR, CAPSULE NAV, SCROLL REVEAL, DUAL HERO
+       ========================================================================== */
+  -->
+  <script>
+    /* 1. THEME SWITCHER */
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('sunIcon').style.display = isDark ? 'block' : 'none';
+      document.getElementById('moonIcon').style.display = isDark ? 'none' : 'block';
+      localStorage.setItem('drop_theme', isDark ? 'dark' : 'light');
+    }
+
+    if (localStorage.getItem('drop_theme') === 'light') {
+      document.documentElement.classList.remove('dark');
+      const sun = document.getElementById('sunIcon');
+      const moon = document.getElementById('moonIcon');
+      if (sun && moon) {
+        sun.style.display = 'none';
+        moon.style.display = 'block';
+      }
+    }
+
+    /* 2. MINIMALIST STICKY HEADER SCROLL BLUR */
+    const siteHeader = document.getElementById('siteHeader');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 12) {
+        siteHeader.classList.add('is-scrolled');
+      } else {
+        siteHeader.classList.remove('is-scrolled');
+      }
+    }, { passive: true });
+
+    /* 3. CUSTOM CURSOR WITH SPRING INTEGRATOR & DISC MORPH */
+    const dot = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    const label = document.getElementById('cursorLabel');
+
+    let mouseX = -100, mouseY = -100;
+    let ringX = -100, ringY = -100;
+    let vx = 0, vy = 0;
+    const stiffness = 380;
+    const damping = 30;
+    let isMoving = false;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      dot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+      if (!isMoving) {
+        isMoving = true;
+        requestAnimationFrame(updateCursorRing);
+      }
+    });
+
+    function updateCursorRing() {
+      const dt = 0.016;
+      const ax = (mouseX - ringX) * stiffness - vx * damping;
+      const ay = (mouseY - ringY) * stiffness - vy * damping;
+      vx += ax * dt;
+      vy += ay * dt;
+      ringX += vx * dt;
+      ringY += vy * dt;
+
+      ring.style.transform = `translate(${ringX}px, ${ringY}px)`;
+
+      if (Math.abs(mouseX - ringX) > 0.1 || Math.abs(mouseY - ringY) > 0.1 || Math.abs(vx) > 0.1 || Math.abs(vy) > 0.1) {
+        requestAnimationFrame(updateCursorRing);
+      } else {
+        isMoving = false;
+      }
+    }
+
+    // Responsive, non-intrusive cursor hover with event delegation
+    const cursorWrap = document.getElementById('customCursorWrap');
+    document.addEventListener('mouseover', (e) => {
+      const target = e.target.closest('a, button, [role="button"], input, select, textarea, [data-cursor], .cat-star-tag, .hero-col-box, .pillar-card, .faq-question-btn, .review-card, .hero-cat-toggle-btn');
+      if (target) {
+        ring.classList.add('is-disc');
+        if (cursorWrap) cursorWrap.classList.add('is-hovering');
+      } else {
+        ring.classList.remove('is-disc');
+        if (cursorWrap) cursorWrap.classList.remove('is-hovering');
+      }
+    });
+
+    /* 4. SCROLL REVEAL OBSERVER */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => revealObserver.observe(el));
+
+    /* 5. HERO DUAL CATEGORY SWITCHER (TILES VS GARMENTS) */
+    const heroData = {
+      tiles: {
+        title: "CERAMIC TILE",
+        boxes: [
+          "One of the most versatile materials offering endless commercial scale.",
+          "Certified vitrified porcelain directly from the Morbi cluster.",
+          "Anti-skid bathroom matte and exterior elevation stone cladding.",
+          "A range of shapes, colors, finishes and styles that satisfy any trade spec."
+        ],
+        stats: [
+          { num: "15+", desc: "Years on the building materials market" },
+          { num: "70K+", desc: "Satisfied trade customers" },
+          { num: "100+", desc: "Direct factory partner lines" },
+          { num: "20+", desc: "Regional dispatch corridors" }
+        ],
+        arrowLink: "/inventory?cat=tiles"
+      },
+      garments: {
+        title: "COMBED COTTON",
+        boxes: [
+          "220 GSM bio-washed heavyweight combed cotton jersey.",
+          "Direct master bales dispatched from Tirupur and Surat clusters.",
+          "Pre-shrunk, reactive dyed with level 4+ wash fastness standards.",
+          "French Terry hoodies, raw denim, and flax linen for trade retail."
+        ],
+        stats: [
+          { num: "48h", desc: "Hours average bale dispatch to Dankuni" },
+          { num: "42,000+", desc: "Master apparel pieces in buffer stock" },
+          { num: "100%", desc: "Pre-shrunk bio-washed export quality" },
+          { num: "< 2 min", desc: "Account desk lot booking speed" }
+        ],
+        arrowLink: "/inventory?cat=garments"
+      }
+    };
+
+    function selectHeroMode(mode) {
+      document.getElementById('btnHeroTiles').classList.toggle('active', mode === 'tiles');
+      document.getElementById('btnHeroGarments').classList.toggle('active', mode === 'garments');
+
+      const data = heroData[mode];
+      const titleEl = document.getElementById('heroMegaWord');
+      titleEl.style.opacity = '0';
+      
+      setTimeout(() => {
+        titleEl.innerText = data.title;
+        titleEl.style.opacity = '1';
+
+        // 4 Col boxes
+        data.boxes.forEach((txt, idx) => {
+          document.getElementById(`colBox${idx+1}`).innerText = txt;
+        });
+
+        // Stats
+        data.stats.forEach((st, idx) => {
+          document.getElementById(`statNum${idx+1}`).innerText = st.num;
+          document.getElementById(`statDesc${idx+1}`).innerText = st.desc;
+        });
+
+        // Showcase swap
+        document.getElementById('heroTileImg').style.display = (mode === 'tiles') ? 'block' : 'none';
+        document.getElementById('heroGarmentGrid').style.display = (mode === 'garments') ? 'grid' : 'none';
+        document.getElementById('heroArrowLink').href = data.arrowLink;
+      }, 150);
+    }
+
+    /* 6. FAQ ACCORDION */
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('is-open');
+      document.querySelectorAll('.faq-accordion-item').forEach(el => el.classList.remove('is-open'));
+      if (!isOpen) {
+        item.classList.add('is-open');
+      }
+    }
+
+    /* 7. MASCOT SLOW EYE PUPIL TRACKING */
+    window.addEventListener('mousemove', (e) => {
+      const pupilL = document.getElementById('mascotPupilLeft');
+      const pupilR = document.getElementById('mascotPupilRight');
+      if (!pupilL || !pupilR) return;
+
+      const rectL = pupilL.getBoundingClientRect();
+      const centerX = rectL.left + rectL.width / 2;
+      const centerY = rectL.top + rectL.height / 2;
+
+      const angle = Math.atan2(e.clientY - centerY, e.clientX - centerX);
+      const distance = Math.min(5, Math.hypot(e.clientX - centerX, e.clientY - centerY) / 45);
+
+      const dx = (Math.cos(angle) * distance).toFixed(2);
+      const dy = (Math.sin(angle) * distance).toFixed(2);
+
+      pupilL.style.transform = `translate(${dx}px, ${dy}px)`;
+      pupilR.style.transform = `translate(${dx}px, ${dy}px)`;
+    }, { passive: true });
+
+    /* 8. UPDATE MANIFEST BADGE COUNT */
+    function updateNavManifestBadge() {
+      const raw = localStorage.getItem('drop_manifest');
+      const count = raw ? Object.keys(JSON.parse(raw)).length : 0;
+      const badge = document.getElementById('navManifestCount');
+      if (badge) badge.innerText = count;
+    }
+
+    window.addEventListener('DOMContentLoaded', updateNavManifestBadge);
+  </script>
+</body>
+</html>
